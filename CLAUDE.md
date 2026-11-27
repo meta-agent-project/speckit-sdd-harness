@@ -24,8 +24,8 @@ speckit-* 스킬 7개와 speckit/ 은 github/spec-kit 의 specify init 생성 �
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
-| 2026-11-15 | 구현은 implementer 서브에이전트(복잡 Opus · 단순 Sonnet)가 하고 메인은 지휘 · 검증만 한다. 동시 실행은 의존 · CPU 80 · heavy 잠금 · worktree로 정한다. 요구사항 변경은 living-spec, bugfix는 실제 버그만으로 입구를 나눴다. Spec Kit을 원본 생성 결과로 따라가는 speckit-check · speckit-update를 넣고 v1.4.0으로 올렸다. 고치기 전 원격을 먼저 받는다 | `agents/implementer.md`, `bin/harness.js`, `rules.md`, `skills/flow`, `skills/flow-all`, `skills/bugfix`, `skills/living-spec`, `skills/speckit-*`, `speckit/`, `README.md`, `CLAUDE.md` | 구현을 메인이 할 때와 서브에이전트가 할 때가 섞이고, 병렬 실행이 PC를 다 쓰고, spec 변경 때 쓸 스킬이 분명하지 않고, Spec Kit 업데이트를 따라가고 싶다는 사용자 요청 |
 | 2026-11-27 | 서브에이전트는 보고 전에 자기 기다림 · 서버를 끄고 기다림에 시간 제한을 둔다. 메인은 묶음 끝마다 남은 기다림을 치운다 | `rules.md` | 끝난 에이전트의 기다림 83개가 며칠 남아 실행 중 39개로 보인 일 |
+| 2026-11-15 | 구현은 implementer 서브에이전트(복잡 Opus · 단순 Sonnet)가 하고 메인은 지휘 · 검증만 한다. 동시 실행은 의존 · CPU 80 · heavy 잠금 · worktree로 정한다. 요구사항 변경은 living-spec, bugfix는 실제 버그만으로 입구를 나눴다. Spec Kit을 원본 생성 결과로 따라가는 speckit-check · speckit-update를 넣고 v1.4.0으로 올렸다. 고치기 전 원격을 먼저 받는다 | `agents/implementer.md`, `bin/harness.js`, `rules.md`, `skills/flow`, `skills/flow-all`, `skills/bugfix`, `skills/living-spec`, `skills/speckit-*`, `speckit/`, `README.md`, `CLAUDE.md` | 구현을 메인이 할 때와 서브에이전트가 할 때가 섞이고, 병렬 실행이 PC를 다 쓰고, spec 변경 때 쓸 스킬이 분명하지 않고, Spec Kit 업데이트를 따라가고 싶다는 사용자 요청 |
 | 2026-11-16 | 기다리는 명령은 일 하나에 하나만, 다시 걸 때 옛 것을 끄고 다 쓴 서버도 끈다 | `rules.md` | 에이전트들이 끝났나 확인하는 반복을 겹겹이 남겨 실행 중 작업이 38개로 보이고 하루 넘은 서버가 남은 일 |
 | 2026-11-15 | 큰 묶음이 끝나면 에이전트가 tasks.md 에 넘김 메모를 쓰고 새 에이전트가 잇는다 | `rules.md` | 한 서브에이전트를 오래 이어 써서 대화가 30만 넘게 쌓이자 실수와 사용량이 늘어 새 에이전트로 바꿔 달라는 사용자 요청 |
 | 2026-11-14 | flow-all 스킬 추가. 여러 영역을 동시에 돌리고 spec · 화면 시안만 승인받으며 승인된 영역은 plan부터 합치기까지 묻지 않는다 | `skills/flow-all`, `rules.md`, `README.md` | spec은 대화로 승인하되 그 뒤 plan · tasks · 구현은 승인 없이 한 번에 끝까지 해 달라는 사용자 요청 |
