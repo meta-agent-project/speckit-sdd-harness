@@ -8,7 +8,7 @@ GitHub Spec Kit 중 쓰는 것만 남기고, 그 위에 기능 개발 순서(flo
 |---|---|
 | `rules.md` | 항상 적용되는 규칙. 프로젝트의 SessionStart 훅이 세션마다 주입 |
 | `skills/` | 하네스 스킬 `flow` · `flow-all`(여러 영역 동시, spec · 시안만 승인) · `living-spec` · `mockup` · `design-consistency` · `tdd` · `bugfix`(원인 찾기는 superpowers `systematic-debugging`) · `llm-wiki` · 생성형 그림 `figure-style`(승인한 화풍 지침·명세·PNG 2장 포함) · 설명 장면 `explain-scene`(codex CLI 이미지 생성, 견본 PNG 1장) · 도식 `codelab-mermaid`(처음 한 번 그 폴더에서 `npm install && npx playwright install chromium`) + Spec Kit 명령 7개(`speckit-*`, 원본 그대로) |
-| `agents/` | `implementer`(코드 작업 담당, 기본 Opus · 단순한 묶음은 Sonnet. 메인은 지휘 · 검증만) · `technical-researcher` |
+| `agents/` | `designer`(설계 · 원인 찾기 담당, 기본 Fable. 코드는 고치지 않고 설계 문서를 냄) · `implementer`(코드 작업 담당, 기본 Opus · 단순한 묶음은 Sonnet. 메인은 지휘 · 검증만) · `technical-researcher` |
 | `speckit/` | Spec Kit 템플릿 3개 · bash 스크립트 4개(macOS·Linux·Windows Git Bash) · `init-options.json` · `integration.json` (원본 그대로) |
 | `bin/harness.js` | 설치 CLI |
 
