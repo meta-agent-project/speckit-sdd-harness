@@ -24,7 +24,7 @@ speckit-* 스킬 7개와 speckit/ 은 github/spec-kit 의 specify init 생성 �
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
-| 2026-12-05 | designer 에이전트 추가. 일을 설계 · 원인 찾기(designer) · 정해진 구현(implementer) · 단순한 일(Sonnet)로 나누고, 설계와 구현을 한 묶음에 섞지 않는다. 한 번 고쳐 안 된 버그는 designer 가 원인을 찾는다. 모델 이름은 에이전트 파일에만 둔다 | `agents/designer.md`, `agents/implementer.md`, `rules.md`, `skills/bugfix`, `skills/flow`, `README.md` | 설계가 정해진 구현까지 설계 담당 모델에 맡겨, 다른 앱에서도 나눠 쓰도록 하네스에 넣어 달라는 사용자 요청 |
+| 2026-12-05 | designer 에이전트 추가. 일을 설계 · 원인 찾기(designer) · 정해진 구현(implementer) · 단순한 일(Sonnet)로 나누고, 설계와 구현을 한 묶음에 섞지 않는다. 한 번 고쳐 안 된 버그는 designer 가 원인을 찾는다. spec · tasks 는 메인, 어려운 영역의 plan 은 designer 가 쓴다. 모델 이름은 에이전트 파일에만 둔다 | `agents/designer.md`, `agents/implementer.md`, `rules.md`, `skills/bugfix`, `skills/flow`, `README.md` | 설계가 정해진 구현까지 설계 담당 모델에 맡겨, 다른 앱에서도 나눠 쓰도록 하네스에 넣어 달라는 사용자 요청 |
 | 2026-12-05 | explain-scene 스킬 추가. 개념 · 설계 · 원인 질문에 codex 이미지 생성으로 "지금 / 바뀐 뒤" 좌우 3D 장면을 그려 보이고 짧은 표로 설명한다 | `skills/explain-scene`, `rules.md`, `README.md` | 길 바탕 선을 장면 그림으로 설명하자 이해가 아주 잘 된다며 질문 답을 이렇게 해 달라는 사용자 요청 |
 | 2026-11-27 | 서브에이전트는 보고 전에 자기 기다림 · 서버를 끄고 기다림에 시간 제한을 둔다. 메인은 묶음 끝마다 남은 기다림을 치운다 | `rules.md` | 끝난 에이전트의 기다림 83개가 며칠 남아 실행 중 39개로 보인 일 |
 | 2026-11-15 | 구현은 implementer 서브에이전트(복잡 Opus · 단순 Sonnet)가 하고 메인은 지휘 · 검증만 한다. 동시 실행은 의존 · CPU 80 · heavy 잠금 · worktree로 정한다. 요구사항 변경은 living-spec, bugfix는 실제 버그만으로 입구를 나눴다. Spec Kit을 원본 생성 결과로 따라가는 speckit-check · speckit-update를 넣고 v1.4.0으로 올렸다. 고치기 전 원격을 먼저 받는다 | `agents/implementer.md`, `bin/harness.js`, `rules.md`, `skills/flow`, `skills/flow-all`, `skills/bugfix`, `skills/living-spec`, `skills/speckit-*`, `speckit/`, `README.md`, `CLAUDE.md` | 구현을 메인이 할 때와 서브에이전트가 할 때가 섞이고, 병렬 실행이 PC를 다 쓰고, spec 변경 때 쓸 스킬이 분명하지 않고, Spec Kit 업데이트를 따라가고 싶다는 사용자 요청 |
