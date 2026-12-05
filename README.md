@@ -10,7 +10,7 @@ GitHub Spec Kit 중 쓰는 것만 남기고, 그 위에 기능 개발 순서(flo
 | `skills/` | 하네스 스킬 `flow` · `flow-all`(여러 영역 동시, spec · 시안만 승인) · `living-spec` · `mockup` · `design-consistency` · `tdd` · `bugfix`(원인 찾기는 superpowers `systematic-debugging`) · `llm-wiki` · 생성형 그림 `figure-style`(승인한 화풍 지침·명세·PNG 2장 포함) · 설명 장면 `explain-scene`(codex CLI 이미지 생성, 견본 PNG 1장) · 도식 `codelab-mermaid`(처음 한 번 그 폴더에서 `npm install && npx playwright install chromium`) + Spec Kit 명령 7개(`speckit-*`, 원본 그대로) |
 | `agents/` | `designer`(설계 · 원인 찾기 담당, 기본 Fable. 코드는 고치지 않고 설계 문서를 냄) · `implementer`(코드 작업 담당, 기본 Opus · 단순한 묶음은 Sonnet. 메인은 지휘 · 검증만) · `technical-researcher` |
 | `speckit/` | Spec Kit 템플릿 3개 · bash 스크립트 4개(macOS·Linux·Windows Git Bash) · `init-options.json` · `integration.json` (원본 그대로) |
-| `bin/harness.js` | 설치 CLI |
+| `bin/harness.js` | 설치 CLI와 서브에이전트 도구(cpu · heavy · stall-check) |
 
 ## 설치 (PC마다 한 번)
 
@@ -75,4 +75,6 @@ node bin/harness.js speckit-update [vX.Y.Z]  # 기본은 최신 태그
 node bin/harness.js cpu [초]           # 몇 초 평균 CPU 사용률(%). 80 이상이면 새 묶음을 기다린다
 node bin/harness.js cpu-wait [기준] [분] # CPU가 내려오면 끝난다. 메인이 백그라운드로 띄워 깨어나는 신호로 쓴다
 node bin/harness.js heavy -- <명령>    # 빌드 · 전체 테스트 · 화면 측정을 PC에서 한 번에 하나만
+node bin/harness.js stall-check [--tasks <폴더>] [--idle <분, 기본 25>] [--since <시간, 기본 24>] [--json]
+                                       # 멈춘 서브에이전트 찾기. tasks 폴더 기본은 CLAUDE_TASKS_DIR. 판정: 멈춤 의심 · 오래 도는 중 · 도는 중
 ```

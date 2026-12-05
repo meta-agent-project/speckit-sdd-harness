@@ -228,6 +228,7 @@ try {
   else if (cmd === 'heavy') heavy(rest[0] === '--' ? rest.slice(1) : rest);
   else if (cmd === 'speckit-check') speckitCheck();
   else if (cmd === 'speckit-update') speckitUpdate(arg);
+  else if (cmd === 'stall-check') require('./stall-check').main(rest);
   else console.log([
     '사용법:',
     '  speckit-harness init [프로젝트 폴더]     하네스를 프로젝트에 연결 (기본: 현재 폴더)',
@@ -235,6 +236,7 @@ try {
     '  speckit-harness cpu [초]                몇 초 평균 CPU 사용률(%)',
     '  speckit-harness cpu-wait [기준] [분]     CPU가 기준(기본 80) 아래로 내려오면 끝남 (기본 최대 60분)',
     '  speckit-harness heavy -- <명령>         무거운 명령을 한 번에 하나만 실행',
+    '  speckit-harness stall-check [--tasks <폴더>] [--idle <분, 기본 25>] [--since <시간, 기본 24>] [--json]  멈춘 서브에이전트 찾기',
     '  speckit-harness speckit-check           Spec Kit 원본 새 버전 확인',
     '  speckit-harness speckit-update [vX.Y.Z] Spec Kit 스킬 · 템플릿 · 스크립트를 원본 생성 결과로 올림',
   ].join('\n'));
