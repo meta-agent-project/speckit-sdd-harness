@@ -11,7 +11,7 @@ description: 여러 영역을 flow 순서대로 동시에 끝까지 돌린다. �
 
 ## 시작
 
-- constitution, roadmap, 프로젝트 CLAUDE.md 를 읽는다
+- constitution, architecture.md, roadmap, 프로젝트 CLAUDE.md 를 읽는다
 - 구현 담당과 모델은 rules.md "구현은 서브에이전트가 하고 메인은 지휘한다"를 따른다. 구현은 implementer 에게 맡긴다
 - 동시에 몇 개를 돌릴지와 무거운 명령은 rules.md "서브에이전트 동시 실행"(의존 · CPU · heavy · worktree)을 따른다
 - 배포 규칙은 프로젝트 CLAUDE.md 나 AGENTS.md 를 따른다

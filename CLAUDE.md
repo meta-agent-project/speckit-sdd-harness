@@ -24,6 +24,7 @@ speckit-* 스킬 7개와 speckit/ 은 github/spec-kit 의 specify init 생성 �
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
+| 2026-12-13 | 기술 스택을 constitution 에서 빼서 저장소 맨 위 architecture.md 로. constitution 은 제품 원칙만. 원칙이 바뀌면 그 턴에 constitution 판 번호를 올리고, 스택 · 구조가 바뀌면 plan 과 같은 커밋에서 architecture.md 를 고침 | `rules.md`, `skills/living-spec`, `skills/flow`, `skills/flow-all`, `skills/llm-wiki`, `agents/technical-researcher.md`, `README.md` | 사용자가 rules · CLAUDE.md · 헌법의 구분이 흐리다고 해, 기술 스택을 영어 이름 파일 하나로 두고 헌법은 계속 갱신하는 원칙 문서로 정함 |
 | 2026-12-05 | stall-check 명령 추가. tasks 폴더의 서브에이전트 대화 끝부분을 읽어 멈춤 의심 · 오래 도는 중을 가른다. 메인은 서브에이전트가 도는 동안 20분마다 돌리고, 서브에이전트는 기다림 명령 없이 "기다릴게요"로 턴을 끝내지 않는다. 시험은 npm test | `bin/stall-check.js`, `bin/harness.js`, `test/`, `package.json`, `rules.md`, `agents/implementer.md`, `agents/designer.md`, `README.md` | 서브에이전트가 백그라운드 일의 끝 알림을 놓쳐 1시간 반 동안 멈췄는데 메인이 몰랐던 일 |
 | 2026-12-05 | designer 에이전트 추가. 일을 설계 · 원인 찾기(designer) · 정해진 구현(implementer) · 단순한 일(Sonnet)로 나누고, 설계와 구현을 한 묶음에 섞지 않는다. 한 번 고쳐 안 된 버그는 designer 가 원인을 찾는다. spec · tasks 는 메인, 어려운 영역의 plan 은 designer 가 쓴다. 모델 이름은 에이전트 파일에만 둔다 | `agents/designer.md`, `agents/implementer.md`, `rules.md`, `skills/bugfix`, `skills/flow`, `README.md` | 설계가 정해진 구현까지 설계 담당 모델에 맡겨, 다른 앱에서도 나눠 쓰도록 하네스에 넣어 달라는 사용자 요청 |
 | 2026-12-05 | explain-scene 스킬 추가. 개념 · 설계 · 원인 질문에 codex 이미지 생성으로 "지금 / 바뀐 뒤" 좌우 3D 장면을 그려 보이고 짧은 표로 설명한다 | `skills/explain-scene`, `rules.md`, `README.md` | 길 바탕 선을 장면 그림으로 설명하자 이해가 아주 잘 된다며 질문 답을 이렇게 해 달라는 사용자 요청 |

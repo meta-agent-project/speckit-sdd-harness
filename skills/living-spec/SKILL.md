@@ -14,7 +14,7 @@ description: 문서(roadmap · spec · backlog)를 현재 진실로 유지하는
 - 디자인 스펙 — 값 · 부품 · 용도 · 화면 패턴. 이 스킬이 직접 고치지 않는다(아래 판정 표).
 
 ## 항상 먼저 읽기
-`.specify/memory/constitution.md` · `roadmap.md` · 화면이 있는 영역이면 `specs/design-system.md`
+`.specify/memory/constitution.md` · `architecture.md` · `roadmap.md` · 화면이 있는 영역이면 `specs/design-system.md`
 
 ## start — roadmap 처음 작성
 사용자와 한 번에 하나씩 묻고 `roadmap.md`를 쓴다.
@@ -38,9 +38,10 @@ description: 문서(roadmap · spec · backlog)를 현재 진실로 유지하는
 ```
 - 영역은 이름 · 의도 · 순서만. 요구사항·기술은 쓰지 않는다.
 - 상태 값: 예정 · spec 작성 · 진행 중 · 완료.
-- 프로젝트에 `.specify/memory/constitution.md`가 없으면 먼저 사용자와 만든다: 원칙 몇 줄과 `## 기술 제약`(플랫폼·언어·프레임워크 등 모든 plan이 따를 것). 머리에 `**Version**: 1.0.0 | **Ratified**: <오늘> | **Last Amended**: <오늘>`. 하네스 규칙은 넣지 않는다.
+- 프로젝트에 `.specify/memory/constitution.md`가 없으면 먼저 사용자와 만든다: 제품 원칙 몇 줄. 머리에 `**Version**: 1.0.0 | **Ratified**: <오늘> | **Last Amended**: <오늘>`. 기술 스택과 하네스 규칙은 넣지 않는다.
+- 저장소 맨 위에 `architecture.md`가 없으면 함께 만든다: `## 기술 스택`(플랫폼 · 언어 · 프레임워크 · 저장소 · 배포 · 시험 도구, 모든 plan 이 따를 것)과 `## 구조`(폴더 · 앱 · 패키지가 하는 일).
 - `specs/design-system.md`가 없고 화면이 있는 제품이면 빈 틀(토큰 · 부품 · 화면 패턴 · 승인 기록 절)을 만든다.
-- 끝나면 constitution · `roadmap.md` 커밋.
+- 끝나면 constitution · `architecture.md` · `roadmap.md` 커밋.
 
 ## update — 문서 고치기
 
@@ -60,6 +61,8 @@ description: 문서(roadmap · spec · backlog)를 현재 진실로 유지하는
 | 다른 영역에 퍼짐, 그 영역 spec 있음 | 그 영역 spec도 같은 변경에서 |
 | 다른 영역에 퍼짐, 그 영역 spec 없음 | backlog에 그 영역 항목 |
 | 디자인 값 · 부품 · 배치 | 화면 항목은 spec ## 화면에 쓴다. 디자인 스펙은 flow 2단계(새 용도는 mockup, 기존 화면은 design-consistency change)가 게이트②를 거쳐 고친다 |
+| 제품 원칙 | constitution.md. 판 번호(원칙 삭제 · 재정의 MAJOR, 추가 MINOR, 문구 PATCH)와 Last Amended 를 올린다 |
+| 기술 스택 · 앱 구조 · 배포 · 시험 도구 | architecture.md. 그 영역 plan 과 같은 커밋 |
 | 버그(정해진 요구사항대로 돌아가지 않음) | 판정하지 않고 `bugfix`로. 버그가 드러낸 spec 빈틈도 `bugfix`가 고친다. 원하는 동작이 달라지면 버그가 아니고 이 표의 다른 줄이다 |
 | 요청한 것이 이미 문서에 있음 | 문서 없음. 어디에 있는지(FR · 줄) 알리고 진짜 뜻을 묻는다 |
 

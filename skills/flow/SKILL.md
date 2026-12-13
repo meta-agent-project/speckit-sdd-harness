@@ -41,7 +41,7 @@ description: 하네스의 기능 개발 workflow. 영역 하나를 기능 spec �
 - **게이트②**: 시안 · 점검표와 함께 위 기준을 맞는 예 · 틀린 예로 보이고 승인받는다. 승인되면 디자인 스펙 네 층(토큰 · 부품 · 용도 · 디자인 시스템의 화면 패턴 · 자리 표)과 "승인 기록"을 갱신한다.
 
 ### 3. plan
-- `/speckit-plan`. 기존 `plan.md`가 있으면 템플릿을 다시 복사하지 않으므로 모든 절(기술 맥락 · Constitution Check · 구조)을 다시 검토해 고친다.
+- `/speckit-plan`. 기술 맥락은 `architecture.md`를 따른다. plan 이 스택 · 구조를 바꾸면 `architecture.md`를 같은 커밋에서 고친다. 기존 `plan.md`가 있으면 템플릿을 다시 복사하지 않으므로 모든 절(기술 맥락 · Constitution Check · 구조)을 다시 검토해 고친다.
 - **plan은 한국어로 쓴다.** `setup-plan.sh`가 영어 템플릿을 복사하므로, 내용을 채우기 전에 `plan.md` 전체를 한국어로 다시 쓴다: 절 제목은 `## 기술 맥락 (Technical Context)`처럼 한국어 + 괄호 원래 이름, 안내 주석·자리 표시·`[REMOVE IF UNUSED]` 같은 템플릿 흔적은 지운다. `research.md` · `data-model.md` · `contracts/` · `quickstart.md`도 한국어. 코드·명령·파일 이름·ID만 영어.
 - plan에 반드시: 화면마다 자리 → 용도 → 부품 표, 테스트 도구와 **전체 테스트 실행 명령**, 화면이 있으면 **화면 측정 명령**(실제 브라우저로 화면을 띄워 자리 표를 재고 캡처하는 방법과 견본 데이터).
 - 이 영역이 쓰는 앞 영역은 `contracts/`·`data-model.md`만 읽는다. `backlog.md`에 이 영역 항목이 있으면 입력으로 쓰고 backlog에서 지운다.

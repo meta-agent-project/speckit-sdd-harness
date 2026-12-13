@@ -45,11 +45,11 @@ LLM 코딩에서 흔한 실수를 줄이기 위한 지침이다. 속도보다 �
 - Spec Kit 명령: `speckit-specify` · `speckit-clarify` · `speckit-plan` · `speckit-tasks` · `speckit-analyze` · `speckit-implement` · `speckit-converge`. 이 명령과 `.specify/templates` · `.specify/scripts`의 내용은 고치지 않는다. 동작을 바꿀 때는 하네스 스킬에서 부르는 방식만 바꾼다.
 - 하네스 스킬: `flow`(기능 개발 순서와 승인 게이트) · `flow-all`(여러 영역을 동시에: spec · 시안만 승인받고 승인된 영역은 묻지 않고 끝까지) · `living-spec`(문서를 현재 진실로 유지하는 유일한 입구: 바뀌는 문서 판정 · roadmap · spec · backlog 고치기 · roadmap 처음 작성 · 어긋남 점검) · `mockup`(용도 조립 · HTML 시안 3개 고르기) · `design-consistency`(디자인 스펙 점검: 용도 · 자리 표 · 캡처) · `tdd`(테스트 규칙 · 화면 측정) · `bugfix`(버그 수정의 하나뿐인 입구: 원인 찾기 → spec 먼저 → 재현 테스트 → 수정) · `llm-wiki`(wiki 생성, 사용자가 부를 때만) · `figure-style`(설명 그림·생성형 실행 예시에 승인 화풍 PNG 2장을 실제 첨부하고, 한 번 준비→생성→점검하며 핵심 오류와 화풍 경고를 구별) · `explain-scene`(개념 · 설계 · 원인을 물으면 codex 이미지 생성으로 "지금 / 바뀐 뒤" 3D 장면을 그려 보이고 짧은 표로 설명).
 - 하네스 에이전트: `designer`(설계 · 원인 찾기 담당, 코드는 고치지 않고 설계 문서를 냄) · `implementer`(코드 작업 담당, 기본 Opus · 단순한 묶음은 Sonnet) · `technical-researcher`(기술 조사).
-- 프로젝트 파일: `.specify/memory/constitution.md`(이 프로젝트 전용 원칙·기술 제약, 하네스 규칙은 넣지 않음) · `roadmap.md` · `specs/NNN-영역/` · 디자인 스펙(`specs/design/tokens.md` · `components.md` · `roles.md` · `specs/design-system.md`) · `wiki/`(자동 생성).
+- 프로젝트 파일: `.specify/memory/constitution.md`(이 프로젝트의 제품 원칙. 기술 스택과 하네스 규칙은 넣지 않음) · `architecture.md`(기술 스택 · 앱 구조 · 배포 · 시험 도구. 모든 plan 이 따름) · `roadmap.md` · `specs/NNN-영역/` · 디자인 스펙(`specs/design/tokens.md` · `components.md` · `roles.md` · `specs/design-system.md`) · `wiki/`(자동 생성).
 
 ## 3. 작업 방식
 
-- **항상 먼저 읽기:** `.specify/memory/constitution.md` · `roadmap.md`. 화면을 다루면 `specs/design-system.md`도. 지금 작업하는 영역의 spec · plan · tasks만 더 읽는다. 아직 없으면 `living-spec` start로 만든다.
+- **항상 먼저 읽기:** `.specify/memory/constitution.md` · `architecture.md` · `roadmap.md`. 화면을 다루면 `specs/design-system.md`도. 지금 작업하는 영역의 spec · plan · tasks만 더 읽는다. 아직 없으면 `living-spec` start로 만든다.
 - **기능 개발은 `flow`로 한다.** 기능 spec → 승인 → 디자인(용도 조립 · 시안 또는 변경 점검) → 승인·디자인 스펙 갱신 → plan → tasks → TDD 구현 → 전체 테스트 · 화면 측정 → 수렴 → 커밋.
 - **요구사항이 바뀌면 `living-spec` update로 한다.** 기능을 더하거나 빼거나 다르게 하자는 요청, 화면 · 디자인 변경, roadmap(영역 추가 · 순서 · 번호) 변경 모두다. 이미 완료된 영역도 같다. 바뀌는 문서(roadmap · spec · backlog · 디자인 스펙)를 판정해 보이고, 뒤 영역에 미칠 영향은 backlog에 남긴다. spec이 바뀌면 `flow` 게이트①부터 다시 가서 plan · tasks · 구현까지 이어 간다.
 - **버그는 `bugfix`로 고친다.** 버그는 정해진 요구사항대로 돌아가지 않는 것이다(오류 · 테스트 실패 · spec과 다른 동작). 원하는 동작이 달라지는 요청은 버그가 아니고 `living-spec` update다. 원인을 먼저 찾고, 버그가 드러낸 spec 빈틈은 그 줄을 먼저 고친 뒤 코드를 고친다. 고치려면 요구사항을 바꿔야 하면 `bugfix`를 멈추고 `living-spec` update로 넘긴다.
@@ -89,6 +89,7 @@ LLM 코딩에서 흔한 실수를 줄이기 위한 지침이다. 속도보다 �
 - **판정은 한 곳에서 한 번 한다.** 여러 단계가 같은 것(무엇을 넣을지 · 뺄지)을 따로 고르면 목록이 어긋나 빈 자리가 생긴다. 앞 단계가 장부로 정하고 뒤 단계는 읽기만 한다. 한 대상을 만드는 쪽도 하나다.
 - **점검은 원천 전체와 견준다.** 남은 결과(살아남은 번호 · 읽은 파일)로 대상을 거르면 빠진 것을 못 본다. 원천 목록 전체를 읽고, 이웃 · 다른 소유자 자료도 읽는다.
 - **새 단계는 캐시 · 바뀐 것만 다시 하기 장치에 같은 묶음으로 넣는다.** 빠지면 고칠 때마다 전체를 다시 돌린다. 긴 전체 확인은 모든 고침이 들어간 뒤 한 번 한다.
+- **헌법 · architecture 는 그때그때 고친다.** 대화나 설계에서 제품 원칙이 바뀌면 그 턴에 constitution 을 고치고 판 번호와 Last Amended 를 올린다. 기술 스택 · 구조가 바뀌면 plan 과 같은 커밋에서 architecture.md 를 고친다.
 - **방법을 말하기 전에 spec · plan 을 찾는다.** 이미 있는 요구면 그 번호로 말하고 빠진 몫만 더한다. 대화에서 정한 것은 그 턴에 spec · plan · tasks 에 넣고 커밋한다.
 - **지시문에 지워도 되는 범위를 적는다.** 서브에이전트는 맡은 범위 밖 파일 · 폴더를 지우지 않는다.
 - **눈으로 찾은 문제는 세는 점검으로 바꾼다.** 캡처 · 사진에서 사람이 찾은 문제는 고치기 전에 그 수를 세는 점검을 더해 다시 생기면 잡히게 한다.

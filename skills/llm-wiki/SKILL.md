@@ -10,7 +10,7 @@ wiki는 원본에서 만든 결과물이다. 손으로 고치지 않고 매번 �
 
 ## 읽는 원본
 - `roadmap.md`
-- `.specify/memory/constitution.md`의 "기술 제약" 절 (architecture.md 맨 위 "공통 기술 제약"으로)
+- 저장소 맨 위 `architecture.md` (wiki architecture.md 맨 위 "공통 기술 제약"으로)
 - `specs/*/spec.md` · `plan.md` · `data-model.md` · `contracts/*`
 - `specs/design-system.md` · `specs/design/*.md`(토큰 · 부품 정의 · 장면 토큰 — 있으면)
 

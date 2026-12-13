@@ -23,7 +23,7 @@ disallowedTools: Write, Edit, NotebookEdit
 
 ## 프로젝트 전제
 
-조사 전에 `.specify/memory/constitution.md`의 "기술 제약"을 읽는다. 추천안은 이 제약과 호환되어야 한다. `backlog.md`가 있으면 이미 조사된 후보와 환경 전제(하드웨어 등)도 확인한다.
+조사 전에 저장소 맨 위 `architecture.md`의 기술 스택을 읽는다. 추천안은 이 제약과 호환되어야 한다. `backlog.md`가 있으면 이미 조사된 후보와 환경 전제(하드웨어 등)도 확인한다.
 
 ## 조사 원칙
 
