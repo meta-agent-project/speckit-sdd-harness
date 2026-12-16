@@ -163,6 +163,18 @@ test('거절 ③: tasks 에 남은 일이 늘었는데 open 줄이 없으면 막
   assert.strictEqual(r.code, 0, r.out);
 });
 
+test('거절 ①: 새 뼈대 고침에 장치가 없으면 막고, 옮겨 온 옛 줄(debt)은 빚으로 세고 통과', () => {
+  const bad = repo([{ id: 'a' }]);
+  fs.appendFileSync(path.join(bad, LEDGER), line({ id: 'b', guard: ['none:없음'] }) + '\n');
+  commit(bad);
+  assert.match(lessons(bad, 'check', '--diff', 'master..br').out, /① b: 새 뼈대/);
+  const ok = repo([{ id: 'a' }]);
+  fs.appendFileSync(path.join(ok, LEDGER), line({ id: 'b', guard: ['none:없음'], debt: '옮김 2026-12-17' }) + '\n');
+  commit(ok);
+  assert.strictEqual(lessons(ok, 'check', '--diff', 'master..br').code, 0);
+  assert.match(lessons(ok, 'summary').out, /빚\(debt\) 1/);
+});
+
 test('줄 모양: 90자 넘는 문장, 기한 없는 open, 겹친 id 는 막는다', () => {
   const long = repo([{ id: 'a', sym: '가'.repeat(91) }]);
   assert.match(lessons(long, 'check').out, /sym.*90/);

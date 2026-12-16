@@ -192,7 +192,7 @@ function missing(root, base, head, rows, baseRows) {
   const minus = diff.split('\n').filter(l => /^-[^-]/.test(l) && /남은 일/.test(l)).length;
   const opens = added.filter(r => r.kind === 'open').length;
   if (plus - minus > opens) out.push(`③ tasks 남은 일 줄이 ${plus - minus}개 늘었는데 새 open 줄은 ${opens}개예요(due · by 필수)`);
-  for (const r of added) if (r.kind === 'fix' && r.state === 'live' && (r.scope || []).includes('skeleton') && r.guard.every(g => g.startsWith('none:'))) {
+  for (const r of added) if (r.kind === 'fix' && r.state === 'live' && (r.scope || []).includes('skeleton') && !r.debt && r.guard.every(g => g.startsWith('none:'))) {
     out.push(`① ${r.id}: 새 뼈대(skeleton) 고침에 장치가 없어요. 재현 시험을 guard 에`);
   }
   return out;
@@ -321,7 +321,8 @@ function summary(c) {
   const levels = {};
   for (const r of live) if (r.level) levels[r.level] = (levels[r.level] || 0) + 1;
   if (Object.keys(levels).length) out.push(`- 장치 정도(조사 값): ${Object.entries(levels).map(([k, n]) => `${k} ${n}`).join(' · ')}`);
-  out.push(`- 장치 없음(none 만) 살아 있는 줄 ${live.filter(r => (r.guard || []).every(g => g.startsWith('none:'))).length}`);
+  const none = live.filter(r => (r.guard || []).every(g => g.startsWith('none:')));
+  out.push(`- 장치 없음(none 만) 살아 있는 줄 ${none.length}, 그 가운데 옮겨 온 빚(debt) ${none.filter(r => r.debt).length}`);
   const opens = live.filter(r => r.kind === 'open');
   const byDue = {};
   for (const r of opens) byDue[r.due] = (byDue[r.due] || 0) + 1;

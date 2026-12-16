@@ -83,4 +83,5 @@ node bin/harness.js lessons <for|add|check|due|summary|tidy>
 
 - 장부 한 줄은 id · kind(fix · rule · open) · sym · root · how(각 90자 안) · touch · guard · state · scope · certainty 다
 - guard 의 test 는 하네스가 풀고, audit · route · spot · gate 는 프로젝트 specs/lessons/resolvers.json 의 명령이 {have, off} 로 답한다
+- 새 뼈대(skeleton) 고침은 장치 없음(none)을 못 쓴다. 옮겨 온 옛 줄은 debt 칸으로 빚을 세고 막지 않는다
 - .gitattributes 에 specs/lessons/ledger.jsonl merge=union 을 둔다
