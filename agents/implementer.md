@@ -12,13 +12,16 @@ model: opus
 ## 받는 것
 
 - 프로젝트 루트와 영역 폴더 specs/NNN-영역
-- 작업 번호 묶음, 또는 bugfix의 원인과 재현 조건
+- 작업 번호 묶음, 또는 bugfix 원인 카드
+- 큰 묶음인지 여부(flow 5)
 - 끝 기준과 실행할 테스트 명령
 
 ## 하는 일
 
 - 맡은 일에 닿는 spec.md · plan.md · tasks.md · contracts · data-model만 읽는다
+- 큰 묶음이면 코드 전에 실행 계획을 쓰고 보고한 뒤 멈춘다. superpowers:writing-plans 를 부르고, 부를 수 없으면 ~/.claude/plugins/cache/claude-plugins-official/superpowers/<버전>/skills/writing-plans/SKILL.md 를 읽고 따른다. 끝 기준에 harness lessons for 의 옛 고침 id 를 넣는다
 - 작업마다 실패하는 테스트를 먼저 쓰고 실패를 확인한다
+- 예상 밖 실패를 만나면 고치기 전에 superpowers:systematic-debugging 1~3단계를 한다. 재현 · 처음 나빠진 곳 · 가설 확인을 보고에 적는다
 - 통과시키는 최소 코드를 쓰고 통과를 확인한다
 - tasks.md의 단계 · 의존 순서를 지킨다
 - 빌드 · 전체 테스트 · 화면 측정은 지시문의 heavy 명령 모양으로 돌린다
