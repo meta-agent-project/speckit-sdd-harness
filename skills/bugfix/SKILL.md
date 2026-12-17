@@ -12,7 +12,7 @@ spec이 바뀌면 spec을 먼저 고치고 코드는 그 뒤에 고친다.
 ## 1. 대상 정하기
 
 - 버그가 닿는 영역을 roadmap.md에서 찾는다.
-- .specify/feature.json에 {"feature_directory":"specs/<roadmap 폴더>"}를 쓴다.
+- .specify/feature.json에 {"feature_directory":"specs/<roadmap 폴더>"}를 쓴다. 여러 영역이 동시에 돌면 feature.json 을 믿지 않고 명령마다 SPECIFY_FEATURE_DIRECTORY=specs/<roadmap 폴더> 를 붙인다.
 - 그 영역의 spec.md와 관련 contracts/ · data-model.md를 읽는다.
 - harness lessons for 로 닿는 파일 · 항목의 옛 원인 · 고침을 읽는다.
 - 메인이 에이전트 지시문을 직접 써서 맡길 때도 이 스킬 차례를 따른다.
@@ -56,8 +56,7 @@ spec이 바뀌면 spec을 먼저 고치고 코드는 그 뒤에 고친다.
 - 코드는 메인이 고치지 않는다. rules.md "구현은 서브에이전트가 하고 메인은 지휘한다"대로 implementer에게 원인 카드 · 테스트 명령을 넘긴다. 아래는 implementer가 하고 메인은 결과를 직접 다시 돌려 확인한다.
 - tdd B대로 한다. 재현 테스트를 쓰고 실패를 확인한다. 실패 이유가 찾은 원인과 같아야 한다.
 - 원인을 고치는 최소 코드만 쓰고 통과를 확인한다.
-- 고쳤는데 안 되면 덧고치지 않고 2로 돌아가 원인 찾기를 designer 에게 맡긴다.
-- designer 의 안으로도 안 되면 멈추고 구조 문제인지 사용자와 의논한다.
+- 고쳤는데 안 되면 덧고치지 않는다. 그다음은 rules.md "안 풀릴 때의 차례" 표대로 간다.
 
 ## 5. 전체 테스트
 

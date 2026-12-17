@@ -24,6 +24,7 @@ speckit-* 스킬 7개와 speckit/ 은 github/spec-kit 의 specify init 생성 �
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
+| 2026-12-17 | 안 풀릴 때의 차례 표를 rules.md 한 곳에(한 번 고침 → 설계 → 한 번 더 → 근거 자료 → 사용자에게 그림으로). 그럴듯하게는 정말 안 되는 곳만, 마감은 덮을 까닭 아님. 횟수를 따로 정하던 곳은 표를 가리킴. 프로젝트 자원 규칙 우선 | `rules.md`, `skills/bugfix`, `skills/flow-all`, `agents/implementer.md`, `agents/designer.md` | 문턱이 한 번 · 두 번 · 세 번으로 갈리고 마감 처리가 네 곳에서 달랐다. 사용자 인터뷰 |
 | 2026-12-17 | lessons add · check --diff 가 새로 더한 test 지킴이 파일 통째(::함수 없음)면 거절한다. 옛 줄은 check 가 경고만 낸다 | `bin/lessons.js`, `test/lessons.test.js` | 지킴 183개 중 113개가 파일 통째라 안 시험 하나가 약해져도 못 잡았다 |
 | 2026-12-17 | lessons 명령 추가(for · add · check · due · summary · tidy). 고침 장부 한 파일에 줄을 쌓고 check 가 거절 셋(장치 없음 · 꺼짐, 지킴 시험이 줄 변경 없이 약해짐, fix 커밋 · 남은 일에 줄 없음)을 본다. 장치 풀이는 프로젝트 resolvers.json 꽂개. 시험은 npm test | `bin/lessons.js`, `bin/harness.js`, `test/lessons.test.js`, `README.md` | 교훈과 버그 원인을 쌓아 개발에 쓰자는 사용자 요청. 옛 길 고침 5줄이 지킴 시험이 지워지거나 뒤집혀 말없이 사라진 일 |
 | 2026-12-13 | 기술 스택을 constitution 에서 빼서 저장소 맨 위 architecture.md 로. constitution 은 제품 원칙만. 원칙이 바뀌면 그 턴에 constitution 판 번호를 올리고, 스택 · 구조가 바뀌면 plan 과 같은 커밋에서 architecture.md 를 고침 | `rules.md`, `skills/living-spec`, `skills/flow`, `skills/flow-all`, `skills/llm-wiki`, `agents/technical-researcher.md`, `README.md` | 사용자가 rules · CLAUDE.md · 헌법의 구분이 흐리다고 해, 기술 스택을 영어 이름 파일 하나로 두고 헌법은 계속 갱신하는 원칙 문서로 정함 |
