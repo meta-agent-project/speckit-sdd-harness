@@ -421,3 +421,6 @@ function main(args) {
 }
 
 module.exports = { main, parse, validate, fnBody, code, asserts };
+
+// 직접 불러도 돈다(node bin/lessons.js check). 전에는 아무 말 없이 끝나 통과로 잘못 읽혔다(2026-12-17)
+if (require.main === module) main(process.argv.slice(2));
