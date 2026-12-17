@@ -260,3 +260,12 @@ test('summary: 묶음(id 앞머리)마다 kind · state 수를 낸다', () => {
   assert.strictEqual(r.code, 0, r.out);
   assert.match(r.out, /road .*fix live 1 · fix replaced 1 · fix gone 1 · open live 1/);
 });
+
+test('for: --paths 없이 준 파일 이름도 읽고, 아무것도 안 주면 0줄 대신 오류', () => {
+  const dir = repo([{ id: 'hit' }]);
+  const r = lessons(dir, 'for', 'src/floor.py');
+  assert.match(r.out, /닿는 줄 1개/);
+  assert.match(r.out, /hit/);
+  const e = lessons(dir, 'for');
+  assert.strictEqual(e.code, 2, e.out);
+});

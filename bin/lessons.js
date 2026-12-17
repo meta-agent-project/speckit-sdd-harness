@@ -245,6 +245,10 @@ function forCmd(c) {
   const a = c.args, paths = (opt(a, '--paths') || '').split(',').filter(Boolean);
   const spec = opt(a, '--diff');
   if (spec) { const [b, h] = range(c.root, spec); paths.push(...(gitOut(c.root, 'diff', '--name-only', b, h) || '').split('\n').filter(Boolean)); }
+  // 옵션 없이 준 파일 이름도 닿는 파일로 읽는다. 조용히 0줄을 내지 않는다(2026-12-17)
+  const VAL = ['--paths', '--diff', '--stage', '--item', '--kind', '--ledger'];
+  paths.push(...a.filter((x, i) => !x.startsWith('--') && !VAL.includes(a[i - 1])));
+  if (!paths.length && !opt(a, '--stage') && !opt(a, '--item')) { console.error('lessons for: --paths · --diff · --stage · --item 중 하나가 필요해요'); process.exitCode = 2; return; }
   let rows = load(c.file).rows;
   if (a.includes('--all')) rows = rows.concat(load(path.join(path.dirname(c.file), 'old.jsonl')).rows);
   const kinds = opt(a, '--kind');
