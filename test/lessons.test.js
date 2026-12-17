@@ -300,3 +300,108 @@ test('for: --paths 없이 준 파일 이름도 읽고, 아무것도 안 주면 0
   const e = lessons(dir, 'for');
   assert.strictEqual(e.code, 2, e.out);
 });
+
+// 그럴듯하게 고친 곳(cover) · 짐작 원인 · 사진 원인 모름을 한 장부에(009 T067 가, specs/009-redeploy/design/fix-gaps.md)
+const cover = o => line({ kind: 'cover', how: '틈을 덮개로 가림', roots: ['땅 끝 높이가 1:1,000 과 다름'], due: '1.4.3', by: '메인', asked: 'no',
+  size: { h: 0.2, w: 0.5 }, skeleton: false, scope: ['busan'], ...o });
+
+test('cover: 아주 작은 결함만(높이 0.3m 밑 · 폭 1m 밑 · 뼈대 아님) 받는다', () => {
+  const dir = repo([{ id: 'a' }]);
+  for (const [why, o] of [
+    ['높이 0.3m', { size: { h: 0.3, w: 0.5 } }],
+    ['폭 1m', { size: { h: 0.1, w: 1 } }],
+    ['size 없음', { size: undefined }],
+    ['size 수 아님', { size: { h: '작음', w: 0.5 } }],
+    ['skeleton 없음', { skeleton: undefined }],
+    ['skeleton true', { skeleton: true }],
+    ['scope 뼈대', { scope: ['skeleton'] }],
+  ]) {
+    const r = lessons(dir, 'add', cover({ id: `c-${why.replace(/\W/g, '')}${Math.random().toString(36).slice(2, 6)}`, ...o }));
+    assert.strictEqual(r.code, 1, `${why}: ${r.out}`);
+  }
+  const ok = lessons(dir, 'add', cover({ id: 'c-ok', size: { h: 0.29, w: 0.99 } }));
+  assert.strictEqual(ok.code, 0, ok.out);
+});
+
+test('open 허용 짝: allow 가 있는 open 은 뿌리 후보에 "근거 자료 더 구하기"가 있어야 한다', () => {
+  const dir = repo([{ id: 'a' }]);
+  const open = o => line({ kind: 'open', how: '정밀 자료로 다시', due: '1.4.3', by: '메인', allow: ['bridge_joint_break'], roots: ['땅 끝 높이'], ...o });
+  const bad = lessons(dir, 'add', open({ id: 'o1' }));
+  assert.strictEqual(bad.code, 1, bad.out);
+  assert.match(bad.out, /근거 자료 더 구하기/);
+  const ok = lessons(dir, 'add', open({ id: 'o2', roots: ['땅 끝 높이', '근거 자료 더 구하기'] }));
+  assert.strictEqual(ok.code, 0, ok.out);
+});
+
+test('cover: 뿌리 후보 · 기한 · 정할 쪽 · 사용자 확인이 없으면 막고, asked "no" 는 받는다', () => {
+  const dir = repo([{ id: 'a' }]);
+  const noRoots = lessons(dir, 'add', cover({ id: 'c1', roots: [] }));
+  assert.strictEqual(noRoots.code, 1, noRoots.out);
+  assert.match(noRoots.out, /roots/);
+  for (const k of ['due', 'by', 'asked']) {
+    const r = lessons(dir, 'add', cover({ id: `c-${k}`, [k]: undefined }));
+    assert.strictEqual(r.code, 1, `${k}: ${r.out}`);
+    assert.match(r.out, new RegExp(k));
+  }
+  const allowNotList = lessons(dir, 'add', cover({ id: 'c2', allow: 'bridge_joint_break' }));
+  assert.strictEqual(allowNotList.code, 1, allowNotList.out);
+  const ok = lessons(dir, 'add', cover({ id: 'c3', allow: ['bridge_joint_break'] }));
+  assert.strictEqual(ok.code, 0, ok.out);
+  assert.strictEqual(lessons(dir, 'check').code, 0);
+});
+
+test('거절 ③: 새 짐작 고침은 뿌리 후보 · 기한이 있어야 하고, 옛 짐작 줄은 그대로 통과', () => {
+  const dir = repo([{ id: 'old-guess', certainty: '짐작' }]);
+  fs.appendFileSync(path.join(dir, LEDGER), line({ id: 'new-guess', certainty: '짐작', touch: ['src/other.py'] }) + '\n');
+  commit(dir);
+  const bad = lessons(dir, 'check', '--diff', 'master..br');
+  assert.strictEqual(bad.code, 1, bad.out);
+  assert.match(bad.out, /③ new-guess/);
+  assert.doesNotMatch(bad.out, /old-guess/);
+
+  const ok = repo([{ id: 'old-guess', certainty: '짐작' }]);
+  fs.appendFileSync(path.join(ok, LEDGER), line({ id: 'new-guess', certainty: '짐작', touch: ['src/other.py'], roots: ['법선 점만 읽음'], due: '1.4.3' }) + '\n');
+  commit(ok);
+  const g = lessons(ok, 'check', '--diff', 'master..br');
+  assert.strictEqual(g.code, 0, g.out);
+});
+
+test('거절 ③: 새 원인 모름 open 은 사진(photo)이나 뿌리 후보가 있어야 한다', () => {
+  const open = o => line({ kind: 'open', certainty: '모름', how: '사진을 다시 찍는다', due: '1.4.3', by: '메인', ...o });
+  const bad = repo([{ id: 'a' }]);
+  fs.appendFileSync(path.join(bad, LEDGER), open({ id: 'o-photo' }) + '\n');
+  commit(bad);
+  const r = lessons(bad, 'check', '--diff', 'master..br');
+  assert.strictEqual(r.code, 1, r.out);
+  assert.match(r.out, /③ o-photo/);
+
+  const ok = repo([{ id: 'a' }]);
+  fs.appendFileSync(path.join(ok, LEDGER), open({ id: 'o-photo', photo: 'world-var/scenes/20261217-x/shots/w22.png' }) + '\n');
+  commit(ok);
+  assert.strictEqual(lessons(ok, 'check', '--diff', 'master..br').code, 0);
+});
+
+test('count: cover · 짐작 · 장치 없음 · 기한 지난 수를 JSON 으로 낸다', () => {
+  const end = { why: 'w', date: '2026-12-11', by: '메인' };
+  const dir = repo([
+    { id: 'f1' },
+    { id: 'f2', certainty: '짐작' },
+    { id: 'f3', guard: ['none:없음'], debt: '옮김' },
+    { id: 'o1', kind: 'open', due: '1.4.0', by: '메인' },
+    { id: 'o2', kind: 'open', due: '1.5', by: '메인' },
+    { id: 'o3', kind: 'open', due: '1.4.0', by: '메인', state: 'closed', end },
+  ]);
+  fs.appendFileSync(path.join(dir, LEDGER), cover({ id: 'c1', due: '1.4.2' }) + '\n' + cover({ id: 'c2', due: '1.6' }) + '\n');
+  const r = lessons(dir, 'count', '--json', '--ver', '1.4.3');
+  assert.strictEqual(r.code, 0, r.out);
+  assert.deepStrictEqual(JSON.parse(r.out), { cover: 2, guess: 1, none: 1, overdue: 2 });
+  assert.strictEqual(JSON.parse(lessons(dir, 'count', '--json').out).overdue, 0);
+});
+
+test('due: 기한 지난 cover 도 낸다', () => {
+  const dir = repo([{ id: 'a' }]);
+  fs.appendFileSync(path.join(dir, LEDGER), cover({ id: 'c1', due: '1.4.0' }) + '\n');
+  const r = lessons(dir, 'due', '--ver', '1.4.3');
+  assert.strictEqual(r.code, 1, r.out);
+  assert.match(r.out, /c1/);
+});

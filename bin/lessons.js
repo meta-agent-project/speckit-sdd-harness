@@ -1,15 +1,17 @@
-// 고침 장부(specs/lessons/ledger.jsonl). 줄 하나 = 버그 고침(fix) · 일하는 법(rule) · 안 정한 일(open).
-// 명령: for · add · check · due · summary · tidy. 프로젝트마다 다른 장치 풀이는 specs/lessons/resolvers.json 의 명령이 한다.
+// 고침 장부(specs/lessons/ledger.jsonl). 줄 하나 = 버그 고침(fix) · 일하는 법(rule) · 안 정한 일(open) · 그럴듯하게 고친 곳(cover).
+// 명령: for · add · check · due · count · summary · tidy. 프로젝트마다 다른 장치 풀이는 specs/lessons/resolvers.json 의 명령이 한다.
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
 const DIR = 'specs/lessons';
-const KINDS = ['fix', 'rule', 'open'];
+const KINDS = ['fix', 'rule', 'open', 'cover'];
 const STATES = ['live', 'replaced', 'gone', 'closed'];
 const CERTAIN = ['확인', '짐작', '모름'];
 const GUARDS = ['test', 'audit', 'route', 'spot', 'gate', 'none'];
 const MAX = 90;
+const COVER_MAX = { h: 0.3, w: 1 };
+const MORE_DATA = '근거 자료 더 구하기';
 const CARD = 12;
 
 const sh = (cwd, cmd, args) => spawnSync(cmd, args, { cwd, encoding: 'utf8', maxBuffer: 64 << 20 });
@@ -36,7 +38,7 @@ function validate(r) {
   if (!KINDS.includes(r.kind)) bad(`kind 는 ${KINDS.join(' · ')}`);
   if (!STATES.includes(r.state)) bad(`state 는 ${STATES.join(' · ')}`);
   if (!CERTAIN.includes(r.certainty)) bad(`certainty 는 ${CERTAIN.join(' · ')}`);
-  const need = { fix: ['sym', 'root', 'how'], open: ['sym', 'how'], rule: ['sym', 'src'] }[r.kind] || [];
+  const need = { fix: ['sym', 'root', 'how'], open: ['sym', 'how'], rule: ['sym', 'src'], cover: ['sym', 'how'] }[r.kind] || [];
   for (const k of need) if (!r[k]) bad(`${k} 가 비었어요`);
   for (const k of ['sym', 'root', 'how']) if (r[k] && len(r[k]) > MAX) bad(`${k} 가 ${MAX}자를 넘어요(${len(r[k])}자). 긴 글은 src 로`);
   if (!Array.isArray(r.touch)) bad('touch 는 목록');
@@ -49,6 +51,21 @@ function validate(r) {
     if (!/^\d+(\.\d+)*$/.test(r.due || '')) bad('기한 없는 open: due 에 판 이름(1.4.3)');
     if (!r.by) bad('open 줄은 정할 쪽(by)');
   }
+  // 그럴듯하게 고친 곳은 뿌리 후보 · 기한 · 정할 쪽 · 사용자 확인("no" 또는 "날짜 무엇")을 꼭 적는다(009 T067 가)
+  if (r.kind === 'cover') {
+    if (!Array.isArray(r.roots) || !r.roots.length) bad('cover 줄 roots(뿌리 후보 목록)가 비었어요');
+    if (!/^\d+(\.\d+)*$/.test(r.due || '')) bad('cover 줄 due 에 판 이름(1.4.3)');
+    if (!r.by) bad('cover 줄은 정할 쪽(by)');
+    if (!r.asked) bad('cover 줄 asked(사용자 확인)는 "no" 또는 "YYYY-MM-DD 무엇"');
+    // 아주 작은 결함만 가린다: 높이 차 0.3m 밑 · 폭 1m 밑 · 걷기 · 차 지나가기에 영향 없음(뼈대 아님). 2026-12-17 최종 인터뷰
+    const s = r.size || {};
+    if (!(typeof s.h === 'number' && typeof s.w === 'number')) bad('cover 줄 size{h · w}(높이 차 · 폭 m)가 없어요');
+    else if (!(s.h < COVER_MAX.h && s.w < COVER_MAX.w)) bad(`cover 는 높이 ${COVER_MAX.h}m 밑 · 폭 ${COVER_MAX.w}m 밑만. 큰 결함은 근거 자료를 더 구해 다시 고쳐요`);
+    if (r.skeleton !== false || (r.scope || []).includes('skeleton')) bad('cover 는 skeleton:false 만. 뼈대(길 · 높이 · 걷기 · 건물 자리)는 덮지 않아요. 허용이 필요하면 open 줄');
+  }
+  if (r.allow !== undefined && (!Array.isArray(r.allow) || !r.allow.every(x => typeof x === 'string'))) bad('allow 는 no-worse 항목 이름 목록');
+  // 뼈대 허용 줄은 open 으로만 받고 근거 자료부터 더 구한다
+  if (r.kind === 'open' && Array.isArray(r.allow) && r.allow.length && !(r.roots || []).includes(MORE_DATA)) bad(`allow 가 있는 open 줄 roots 에 "${MORE_DATA}"를 넣어요`);
   if (Array.isArray(r.delayed) && r.delayed.length > 1) bad('미루기는 한 번. 정하거나 closed 로 닫아요');
   return e;
 }
@@ -202,6 +219,12 @@ function missing(root, base, head, rows, baseRows) {
   for (const r of added) if (r.kind === 'fix' && r.state === 'live' && (r.scope || []).includes('skeleton') && !r.debt && r.guard.every(g => g.startsWith('none:'))) {
     out.push(`① ${r.id}: 새 뼈대(skeleton) 고침에 장치가 없어요. 재현 시험을 guard 에`);
   }
+  // 새로 더한 짐작 · 모름 줄은 다음 차례가 보이게 적는다. 옛 줄은 묻지 않는다(늘지만 않으면 통과)
+  for (const r of added) if (r.state === 'live') {
+    const roots = Array.isArray(r.roots) && r.roots.length;
+    if (r.kind === 'fix' && r.certainty === '짐작' && !(roots && r.due)) out.push(`③ ${r.id}: 짐작 원인 고침에 roots(뿌리 후보) · due(확인할 판)가 없어요`);
+    if (r.kind === 'open' && r.certainty === '모름' && !r.photo && !roots) out.push(`③ ${r.id}: 원인 모름 open 에 photo(사진첩 자리) 도 roots 도 없어요`);
+  }
   return out;
 }
 
@@ -248,7 +271,7 @@ function touching(rows, q) {
     return !!q.item && (g.includes(`audit:${q.item}`) || t.includes(`item:${q.item}`) || (r.num && q.item in r.num));
   });
 }
-const rank = r => (r.kind === 'open' && r.state === 'live' ? 0 : (r.again || []).length ? 1 : r.state === 'gone' ? 2 : 3);
+const rank = r => ((r.kind === 'open' || r.kind === 'cover') && r.state === 'live' ? 0 : (r.again || []).length ? 1 : r.state === 'gone' ? 2 : 3);
 
 function forCmd(c) {
   const a = c.args, paths = (opt(a, '--paths') || '').split(',').filter(Boolean);
@@ -309,12 +332,29 @@ const verLE = (a, b) => {
   for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0);
   return true;
 };
+// 기한이 그 판까지인 줄: 안 정한 일(open)과 그럴듯하게 고친 곳(cover)
+const overdue = (rows, v) => rows.filter(r => (r.kind === 'open' || r.kind === 'cover') && r.state === 'live' && r.due && verLE(r.due, v));
 function due(c) {
   const v = opt(c.args, '--ver');
   if (!v) throw new Error('쓰는 법: lessons due --ver <판>');
-  const hit = load(c.file).rows.filter(r => r.kind === 'open' && r.state === 'live' && r.due && verLE(r.due, v));
-  console.log(hit.length ? `${v} 까지 정할 open ${hit.length}줄\n${hit.map(r => `- [기한 ${r.due} · ${r.by}] ${r.id}: ${r.how}`).join('\n')}` : `${v} 까지 정할 open 없음`);
+  const hit = overdue(load(c.file).rows, v);
+  console.log(hit.length ? `${v} 까지 정할 open · cover ${hit.length}줄\n${hit.map(r => `- [기한 ${r.due} · ${r.by}] ${r.id}: ${r.how}`).join('\n')}` : `${v} 까지 정할 open 없음`);
   if (hit.length) process.exitCode = 1;
+}
+
+// 수 세기. 합치기 · 배포 관문이 앞 판과 견준다(늘지만 않으면 통과)
+function counts(rows, v) {
+  const live = rows.filter(r => r.state === 'live');
+  return {
+    cover: live.filter(r => r.kind === 'cover').length,
+    guess: live.filter(r => r.certainty === '짐작').length,
+    none: live.filter(r => (r.guard || []).every(g => String(g).startsWith('none:'))).length,
+    overdue: v ? overdue(rows, v).length : 0,
+  };
+}
+function count(c) {
+  const n = counts(load(c.file).rows, opt(c.args, '--ver'));
+  console.log(c.args.includes('--json') ? JSON.stringify(n) : `그럴듯하게(cover) ${n.cover} · 짐작 ${n.guess} · 장치 없음 ${n.none} · 기한 지난 ${n.overdue}`);
 }
 
 function summary(c) {
@@ -325,7 +365,7 @@ function summary(c) {
     if (!groups.has(g)) groups.set(g, new Map());
     groups.get(g).set(k, (groups.get(g).get(k) || 0) + 1);
   }
-  const order = ['fix live', 'fix replaced', 'fix gone', 'fix closed', 'open live', 'open closed', 'rule live'];
+  const order = ['fix live', 'fix replaced', 'fix gone', 'fix closed', 'open live', 'open closed', 'cover live', 'cover closed', 'rule live'];
   const out = [`고침 장부 ${rows.length}줄`];
   for (const [g, m] of groups) {
     const ks = [...m.keys()].sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
@@ -337,6 +377,7 @@ function summary(c) {
   if (Object.keys(levels).length) out.push(`- 장치 정도(조사 값): ${Object.entries(levels).map(([k, n]) => `${k} ${n}`).join(' · ')}`);
   const none = live.filter(r => (r.guard || []).every(g => g.startsWith('none:')));
   out.push(`- 장치 없음(none 만) 살아 있는 줄 ${none.length}, 그 가운데 옮겨 온 빚(debt) ${none.filter(r => r.debt).length}`);
+  out.push(`- 그럴듯하게(cover) ${live.filter(r => r.kind === 'cover').length}, 짐작 원인 ${live.filter(r => r.certainty === '짐작').length}`);
   const opens = live.filter(r => r.kind === 'open');
   const byDue = {};
   for (const r of opens) byDue[r.due] = (byDue[r.due] || 0) + 1;
@@ -362,14 +403,15 @@ function tidy(c) {
 function main(args) {
   const [sub, ...rest] = args;
   const c = ctx(rest);
-  const run = { for: forCmd, add, check, due, summary, tidy }[sub];
+  const run = { for: forCmd, add, check, due, count, summary, tidy }[sub];
   if (!run) {
     console.log([
       '사용법: harness lessons <명령>  (장부 specs/lessons/ledger.jsonl, --ledger 로 바꿈)',
       '  for --paths a,b | --diff <갈래|a..b> | --stage 이름 | --item 항목 [--kind fix,open] [--all]  닿는 줄 카드(12줄 안)',
       "  add '<한 줄 JSON>' | add --again <id> \"<날짜 커밋 · 무엇>\"",
       '  check [--diff <갈래|a..b>]   거절 셋: ① 장치 없음 · 꺼짐 ② 지킴이 말없이 약해짐 ③ 쓰기 빠짐',
-      '  due --ver <판>               그 판까지 정할 open (있으면 끝 코드 1)',
+      '  due --ver <판>               그 판까지 정할 open · cover (있으면 끝 코드 1)',
+      '  count [--json] [--ver <판>]  cover · 짐작 · 장치 없음 · 기한 지난 수',
       '  summary                      한 장 요약',
       '  tidy                         닿는 파일이 다 없어진 닫힌 줄을 old.jsonl 로',
     ].join('\n'));
