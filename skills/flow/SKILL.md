@@ -65,6 +65,7 @@ description: 하네스의 기능 개발 workflow. 영역 하나를 기능 spec �
   - implementer 가 superpowers:writing-plans 수준으로 specs/<영역>/design/<작업>-steps.md 를 쓰고 멈춘다
   - 걸음은 2~5분 크기다. 걸음마다 파일, 실패 시험 코드, 명령, 기대 결과를 적는다
   - 끝 기준에 harness lessons for 로 뽑은 옛 고침 id 전체를 넣고 id 마다 지킴 · 대신함 · 버림(까닭)을 적는다
+  - 메인이 meta-plan-eng-review 로 steps.md 와 그 영역 plan · design 을 함께 검토한다. 지적마다 코드에서 다시 확인하고 맞는 것만 고친다. 결정 필요 목록은 메인이 정한다
   - 메인이 요구사항 · 옛 고침을 빠짐없이 덮는지 보고 이어 가게 한다
   - 작은 고침 · 한 파일 묶음은 계획 없이 간다
 - 묶음마다 `implementer`를 부른다. 묶음 안에서 `tdd` B(테스트 작성 → 실패 확인 → 구현 → 통과 확인)와 `/speckit-implement` 6~8(단계 · 의존 순서 · [X] 표시)을 지킨다. 의존이 없는 묶음은 rules.md "서브에이전트 동시 실행"(의존 · CPU · worktree)대로 동시에 부른다.
