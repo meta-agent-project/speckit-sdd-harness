@@ -149,6 +149,9 @@ const show = (root, rev, f) => {
   return shown.get(k);
 };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// 시험 파일 통째를 가리키는 지킴(test:파일). 안 시험 하나가 약해져도 ② 가 못 잡는다(2026-12-17 183개 중 113개)
+const wholeFile = g => String(g).startsWith('test:') && !String(g).includes('::');
+const wholeMsg = (id, g) => `① ${id}: 새 시험 지킴이 파일 통째예요(${g}). 고침을 단언하는 함수로 ${g}::함수이름`;
 
 // ② 지킴이 말없이 약해짐: 시험 함수 지움 · assert 빠짐 · 본문 바뀜, 닿는 파일 지움. 같은 갈래에서 줄을 바꿨으면 통과.
 function weakened(root, base, head, rows, baseRows) {
@@ -192,6 +195,10 @@ function missing(root, base, head, rows, baseRows) {
   const minus = diff.split('\n').filter(l => /^-[^-]/.test(l) && /남은 일/.test(l)).length;
   const opens = added.filter(r => r.kind === 'open').length;
   if (plus - minus > opens) out.push(`③ tasks 남은 일 줄이 ${plus - minus}개 늘었는데 새 open 줄은 ${opens}개예요(due · by 필수)`);
+  for (const r of rows) {
+    const was = new Set((prev.get(r.id) || {}).guard || []);
+    for (const g of (r.guard || []).filter(g => wholeFile(g) && !was.has(g))) out.push(wholeMsg(r.id, g));
+  }
   for (const r of added) if (r.kind === 'fix' && r.state === 'live' && (r.scope || []).includes('skeleton') && !r.debt && r.guard.every(g => g.startsWith('none:'))) {
     out.push(`① ${r.id}: 새 뼈대(skeleton) 고침에 장치가 없어요. 재현 시험을 guard 에`);
   }
@@ -223,6 +230,8 @@ function check(c) {
     out.push(...weakened(c.root, base, head, hr, br), ...missing(c.root, base, head, hr, br));
   }
   const s = ((Date.now() - t0) / 1000).toFixed(1);
+  const whole = rows.filter(r => r.state === 'live' && (r.guard || []).some(wholeFile));
+  if (whole.length) console.log(`경고: 옛 줄 지킴 파일 통째 ${whole.length}줄(${whole.slice(0, 5).map(r => r.id).join(', ')}${whole.length > 5 ? ' …' : ''}). 막지는 않아요. 고칠 때 ::함수이름으로`);
   if (out.length) {
     console.log(`장부 거절 ${out.length}건 (${rows.length}줄, ${s}초)\n${out.map(x => `- ${x}`).join('\n')}`);
     console.log('고치기: ① 장치 이름을 고치거나 줄을 gone(까닭 · 날 · by) ② 지킴을 바꿨으면 그 줄 state · guard 도 같은 갈래에서 ③ lessons add');
@@ -285,6 +294,7 @@ function add(c) {
   if (!json) throw new Error("쓰는 법: lessons add '<한 줄 JSON>' | lessons add --again <id> \"<무엇>\"");
   const r = JSON.parse(json);
   const errs = validate(r);
+  for (const g of (Array.isArray(r.guard) ? r.guard : []).filter(wholeFile)) errs.push(wholeMsg(r.id, g).slice(2));
   if (rows.some(x => x.id === r.id)) errs.push(`겹친 id ${r.id}`);
   if (errs.length) { console.log(errs.map(e => `- ${e}`).join('\n')); process.exitCode = 1; return; }
   const near = touching(rows.filter(x => x.state === 'live'), { paths: (r.touch || []).filter(isPath).map(pathOf) });

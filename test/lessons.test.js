@@ -98,6 +98,37 @@ test('거절 ②: 파일 통째 지킴은 파일 지움만 막고 assert 바뀜�
   assert.match(lessons(dir, 'check', '--diff', 'master..br').out, /② .*a-file.*파일 지워짐/);
 });
 
+test('거절 ①: 새로 더한 시험 지킴이 파일 통째면 막고(add · check --diff), 옛 줄은 경고만', () => {
+  const add = repo([{ id: 'a' }]);
+  const r = lessons(add, 'add', line({ id: 'b', guard: ['test:tests/test_floor.py'] }));
+  assert.strictEqual(r.code, 1, r.out);
+  assert.match(r.out, /b: .*파일 통째.*test_floor\.py::/);
+  assert.doesNotMatch(fs.readFileSync(path.join(add, LEDGER), 'utf8'), /"id":"b"/);
+
+  const diff = repo([{ id: 'a' }]);
+  fs.appendFileSync(path.join(diff, LEDGER), line({ id: 'b', guard: ['test:tests/test_floor.py'] }) + '\n');
+  commit(diff);
+  const d = lessons(diff, 'check', '--diff', 'master..br');
+  assert.strictEqual(d.code, 1, d.out);
+  assert.match(d.out, /① b: .*파일 통째/);
+
+  const grow = repo([{ id: 'a' }]);
+  const rows = fs.readFileSync(path.join(grow, LEDGER), 'utf8').replace('"guard":["test:tests/test_floor.py::test_peak"]', '"guard":["test:tests/test_floor.py::test_peak","test:tests/test_floor.py"]');
+  write(grow, LEDGER, rows);
+  commit(grow);
+  assert.match(lessons(grow, 'check', '--diff', 'master..br').out, /① a: .*파일 통째/);
+
+  const old = repo([{ id: 'a', guard: ['test:tests/test_floor.py'] }]);
+  write(old, 'src/floor.py', 'def floor():\n    return 2\n');
+  commit(old);
+  const o = lessons(old, 'check', '--diff', 'master..br');
+  assert.strictEqual(o.code, 0, o.out);
+  assert.match(o.out, /경고: .*파일 통째 1줄/);
+  const plain = lessons(old, 'check');
+  assert.strictEqual(plain.code, 0, plain.out);
+  assert.match(plain.out, /경고: .*파일 통째 1줄/);
+});
+
 test('거절 ②: 닿는 파일을 지웠는데 줄이 그대로면 막는다', () => {
   const dir = repo([{ id: 'a-peak' }]);
   fs.rmSync(path.join(dir, 'src/floor.py'));
