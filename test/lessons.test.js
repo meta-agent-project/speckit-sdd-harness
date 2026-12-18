@@ -405,3 +405,19 @@ test('due: 기한 지난 cover 도 낸다', () => {
   assert.strictEqual(r.code, 1, r.out);
   assert.match(r.out, /c1/);
 });
+
+test('check --diff 는 master 에서 돌려도 갈래 쪽 장부로 ① 을 본다(시험 이름을 바꾸고 장부도 같이 고친 갈래)', () => {
+  const dir = repo([{ id: 'a' }]);
+  write(dir, 'tests/test_floor.py', TEST_PY.replace('def test_peak', 'def test_peak_new'));
+  write(dir, LEDGER, ledger({ id: 'a', guard: ['test:tests/test_floor.py::test_peak_new'] }));
+  commit(dir);
+  git(dir, 'checkout', '-q', 'master');
+  const r = lessons(dir, 'check', '--diff', 'br');
+  assert.strictEqual(r.code, 0, r.out);
+
+  const bad = repo([{ id: 'a' }]);
+  write(bad, 'tests/test_floor.py', TEST_PY.replace('def test_peak', 'def test_peak_new'));
+  commit(bad);
+  git(bad, 'checkout', '-q', 'master');
+  assert.match(lessons(bad, 'check', '--diff', 'br').out, /① a: /);
+});

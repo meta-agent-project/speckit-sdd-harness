@@ -24,6 +24,7 @@ speckit-* 스킬 7개와 speckit/ 은 github/spec-kit 의 specify init 생성 �
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
+| 2026-12-19 | lessons check --diff 는 작업 폴더 장부가 아니라 갈래(head) 쪽 장부로 ① 을 본다 | `bin/lessons.js`, `test/lessons.test.js` | safe-merge 가 master 폴더에서 돌아, 갈래가 시험 이름과 장부 지킴을 함께 바꿔도 옛 장부로 막았다(F12 밤 고침) |
 | 2026-12-17 | lessons 에 cover 줄(그럴듯하게 고친 곳): 뿌리 후보 · 기한 · 사용자 확인 · size(높이 0.3m · 폭 1m 밑) · skeleton:false 필수. allow 가 있는 open 줄은 "근거 자료 더 구하기" 필수. count 명령(cover · 짐작 · 장치 없음 · 기한 지난 수), due 가 cover 도 셈 | `bin/lessons.js`, `test/lessons.test.js` | 가린 것을 적을 곳 · 셀 장치가 없어 회수되지 않았다. 사용자 인터뷰 |
 | 2026-12-17 | 안 풀릴 때의 차례 표를 rules.md 한 곳에(한 번 고침 → 설계 → 한 번 더 → 근거 자료 → 사용자에게 그림으로). 그럴듯하게는 정말 안 되는 곳만, 마감은 덮을 까닭 아님. 횟수를 따로 정하던 곳은 표를 가리킴. 프로젝트 자원 규칙 우선 | `rules.md`, `skills/bugfix`, `skills/flow-all`, `agents/implementer.md`, `agents/designer.md` | 문턱이 한 번 · 두 번 · 세 번으로 갈리고 마감 처리가 네 곳에서 달랐다. 사용자 인터뷰 |
 | 2026-12-17 | lessons add · check --diff 가 새로 더한 test 지킴이 파일 통째(::함수 없음)면 거절한다. 옛 줄은 check 가 경고만 낸다 | `bin/lessons.js`, `test/lessons.test.js` | 지킴 183개 중 113개가 파일 통째라 안 시험 하나가 약해져도 못 잡았다 |

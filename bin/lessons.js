@@ -230,7 +230,10 @@ function missing(root, base, head, rows, baseRows) {
 
 function check(c) {
   const t0 = Date.now();
-  const { rows, errs } = load(c.file);
+  const spec = opt(c.args, '--diff');
+  const span = spec ? range(c.root, spec) : null;
+  // --diff 면 갈래(head) 쪽 장부로 본다. safe-merge 는 master 작업 폴더에서 돌아 파일을 읽으면 갈래가 고친 줄을 못 본다
+  const { rows, errs } = span && !opt(c.args, '--ledger') ? parse(show(c.root, span[1], path.relative(c.root, c.file)) || '', path.basename(c.file)) : load(c.file);
   const out = [...errs];
   const seen = new Map();
   for (const r of rows) {
@@ -238,8 +241,6 @@ function check(c) {
     else seen.set(r.id, r._n);
     out.push(...validate(r));
   }
-  const spec = opt(c.args, '--diff');
-  const span = spec ? range(c.root, spec) : null;
   const why = resolver(c.root, span && span[1]);
   for (const r of rows) if (r.state === 'live' && Array.isArray(r.guard)) {
     for (const g of r.guard) { const w = why(g); if (w) out.push(`① ${r.id}: ${w}`); }
