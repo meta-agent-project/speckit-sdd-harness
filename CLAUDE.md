@@ -24,6 +24,7 @@ speckit-* 스킬 7개와 speckit/ 은 github/spec-kit 의 specify init 생성 �
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
+| 2026-12-19 | 개발 스킬 meta-retro · meta-root-cause-capa 를 skills/retro · skills/root-cause-capa 로 들여옴. 그림 · 설명 스킬 explain-scene · codelab-mermaid 는 meta-skill 저장소의 meta-explain-scene · meta-mermaid 로 내보내고 figure-style 은 meta-image 에 합침 | `skills`, `rules.md`, `README.md`, `agents/designer.md`, `skills/bugfix`, `.gitignore` | 개발 전용은 하네스, 개발 밖에도 쓰는 그림 스킬은 meta 로(사용자). meta-plan-eng-review 는 gstack plan-eng-review 와 이름이 부딪혀 남김 |
 | 2026-12-19 | rules.md 에 남은 모델 이름(Opus · Sonnet)을 지우고 에이전트 파일 · 프로젝트 역할 표를 가리키게 함. 스킬 목록에 codelab-mermaid 를 넣음 | `rules.md` | 모델 이름 한 곳 원칙과 어긋난 두 곳, 목록에서 빠진 스킬 하나를 맞춤(사용자) |
 | 2026-12-19 | AI 결과물은 규칙 말고 도구 · 선호로 줄을 rules.md 에서 빼고 전역 ~/.claude/CLAUDE.md 로 옮김 | `rules.md` | 하네스를 안 쓰는 책 · 강의 그림 프로젝트에도 들어가게. 두 곳에 같은 글이 있던 중복을 한 곳으로(사용자) |
 | 2026-12-19 | 끝까지 도는 모드(코드 담당은 관문에서 떨어져도 원인 → 고치기 → 작은 확인 → 관문을 되풀이), 같은 점검에서 세 번 떨어지면 멈추고 근거 사진을 붙여 designer 로. 판 끝 meta-retro 돌아보기, 자료별 효과표, 도구가 막는 규칙은 글을 줄임. 모델 이름은 에이전트 파일과 프로젝트 역할 표에만. 프로젝트가 게이트를 끄면 메인이 정함. 생성형 그림 줄은 figure-style 로 | `rules.md`, `agents/implementer.md`, `agents/designer.md`, `skills/bugfix`, `skills/flow`, `skills/flow-all` | 지시문 정리 인터뷰(사용자). 한 번 고쳐 멈춤이 관문 되풀이를 막았고 같은 규칙이 여러 곳에 흩어졌다 |

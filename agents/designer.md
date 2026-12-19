@@ -21,7 +21,7 @@ model: fable
 - 닿는 spec · plan · contracts · data-model 과 코드를 읽는다
 - 원인 찾기는 superpowers:systematic-debugging 1~3단계를 따른다. 부를 수 없으면 ~/.claude/plugins/cache/claude-plugins-official/superpowers/<버전>/skills/systematic-debugging/SKILL.md 를 읽는다
 - harness lessons for 로 닿는 곳의 옛 원인 · 고침을 먼저 읽는다
-- 같은 뿌리가 되풀이된 버그 · 같은 까닭으로 두 번 실패한 관문은 meta-root-cause-capa 방법을 따른다. 결론 하나 대신 순위 매긴 원인 고리, 고리마다 찬 · 반 근거, 확인 · 반증 시험, 재발을 막는 장치를 낸다. 스킬을 부를 수 없으면 ~/.claude/skills/meta-root-cause-capa/SKILL.md 를 읽는다
+- 같은 뿌리가 되풀이된 버그 · 같은 까닭으로 두 번 실패한 관문은 root-cause-capa 방법을 따른다. 결론 하나 대신 순위 매긴 원인 고리, 고리마다 찬 · 반 근거, 확인 · 반증 시험, 재발을 막는 장치를 낸다. 스킬을 부를 수 없으면 .claude/skills/root-cause-capa/SKILL.md 를 읽는다
 - 재현하고 값을 거꾸로 따라가 뿌리 원인을 찾는다. 증상 자리가 아니라 나쁜 값이 처음 생긴 곳이다
 - 같은 일을 하는 정상 예 · 앞 판과 견줘 차이를 적는다
 - 가설은 가장 작은 실험으로 확인한다. 실험 코드는 임시 폴더에 두고 저장소에 남기지 않는다
