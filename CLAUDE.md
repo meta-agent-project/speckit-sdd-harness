@@ -24,6 +24,7 @@ speckit-* 스킬 7개와 speckit/ 은 github/spec-kit 의 specify init 생성 �
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
+| 2026-12-19 | 떨어짐 가르기: 작은 실수는 두 번, 설계 틀림은 한 번에 끝까지 도는 외부 담당 | rules.md, implementer, designer, bugfix | 사용자 |
 | 2026-12-19 | 시도에서 배운다(시도 기록 · 가정 의심), 안 풀릴 때 차례에 끝까지 도는 외부 담당 | rules.md, implementer, designer | 사용자, codex persistent 방식 따름 |
 | 2026-12-19 | 마감 줄에 판정 항목은 헌법이 정함 · 마감엔 새 기능만 자름, 근거 차례 줄에 프로젝트 목록 · 숫자는 헌법, 세는 점검에 앞 판으로도 잼 · 0 이어도 사진 판정 유지, 기억이 프로젝트 git 안일 수 있음 | `rules.md` | 규칙 자리 정리. 개발 방식은 rules, 제품 숫자는 헌법, 프로젝트 CLAUDE.md 는 자리 · 도구만(사용자) |
 | 2026-12-19 | ~/.claude/skills 의 meta-plan-eng-review 를 skills/eng-plan-review 로 들여옴. gstack plan-eng-review 와 이름이 부딪히지 않게 앞뒤를 바꿈 | `skills/eng-plan-review`, `skills/flow`, `rules.md`, `README.md` | 개발 전용 스킬은 하네스로(사용자) |
