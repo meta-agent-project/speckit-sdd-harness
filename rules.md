@@ -43,8 +43,8 @@ LLM 코딩에서 흔한 실수를 줄이기 위한 지침이다. 속도보다 �
 
 하네스 = 필요한 것만 남긴 GitHub Spec Kit + 하네스 스킬 + 이 규칙.
 - Spec Kit 명령: `speckit-specify` · `speckit-clarify` · `speckit-plan` · `speckit-tasks` · `speckit-analyze` · `speckit-implement` · `speckit-converge`. 이 명령과 `.specify/templates` · `.specify/scripts`의 내용은 고치지 않는다. 동작을 바꿀 때는 하네스 스킬에서 부르는 방식만 바꾼다.
-- 하네스 스킬: `flow`(기능 개발 순서와 승인 게이트) · `flow-all`(여러 영역을 동시에: spec · 시안만 승인받고 승인된 영역은 묻지 않고 끝까지) · `living-spec`(문서를 현재 진실로 유지하는 유일한 입구: 바뀌는 문서 판정 · roadmap · spec · backlog 고치기 · roadmap 처음 작성 · 어긋남 점검) · `mockup`(용도 조립 · HTML 시안 3개 고르기) · `design-consistency`(디자인 스펙 점검: 용도 · 자리 표 · 캡처) · `tdd`(테스트 규칙 · 화면 측정) · `bugfix`(버그 수정의 하나뿐인 입구: 원인 찾기 → spec 먼저 → 재현 테스트 → 수정) · `llm-wiki`(wiki 생성, 사용자가 부를 때만) · `figure-style`(설명 그림·생성형 실행 예시에 승인 화풍 PNG 2장을 실제 첨부하고, 한 번 준비→생성→점검하며 핵심 오류와 화풍 경고를 구별) · `explain-scene`(개념 · 설계 · 원인을 물으면 codex 이미지 생성으로 "지금 / 바뀐 뒤" 3D 장면을 그려 보이고 짧은 표로 설명).
-- 하네스 에이전트: `designer`(설계 · 원인 찾기 담당, 코드는 고치지 않고 설계 문서를 냄) · `implementer`(코드 작업 담당, 기본 Opus · 단순한 묶음은 Sonnet) · `technical-researcher`(기술 조사).
+- 하네스 스킬: `flow`(기능 개발 순서와 승인 게이트) · `flow-all`(여러 영역을 동시에: spec · 시안만 승인받고 승인된 영역은 묻지 않고 끝까지) · `living-spec`(문서를 현재 진실로 유지하는 유일한 입구: 바뀌는 문서 판정 · roadmap · spec · backlog 고치기 · roadmap 처음 작성 · 어긋남 점검) · `mockup`(용도 조립 · HTML 시안 3개 고르기) · `design-consistency`(디자인 스펙 점검: 용도 · 자리 표 · 캡처) · `tdd`(테스트 규칙 · 화면 측정) · `bugfix`(버그 수정의 하나뿐인 입구: 원인 찾기 → spec 먼저 → 재현 테스트 → 수정) · `llm-wiki`(wiki 생성, 사용자가 부를 때만) · `figure-style`(설명 그림·생성형 실행 예시에 승인 화풍 PNG 2장을 실제 첨부하고, 한 번 준비→생성→점검하며 핵심 오류와 화풍 경고를 구별) · `explain-scene`(개념 · 설계 · 원인을 물으면 codex 이미지 생성으로 "지금 / 바뀐 뒤" 3D 장면을 그려 보이고 짧은 표로 설명) · `codelab-mermaid`(Mermaid 도식을 쓰거나 그릴 때 정해진 디자인 · 배치로 그림).
+- 하네스 에이전트: `designer`(설계 · 원인 찾기 담당, 코드는 고치지 않고 설계 문서를 냄) · `implementer`(코드 작업 담당, 모델은 에이전트 파일과 프로젝트 역할 표를 따른다) · `technical-researcher`(기술 조사).
 - 프로젝트 파일: `.specify/memory/constitution.md`(이 프로젝트의 제품 원칙. 기술 스택과 하네스 규칙은 넣지 않음) · `architecture.md`(기술 스택 · 앱 구조 · 배포 · 시험 도구. 모든 plan 이 따름) · `roadmap.md` · `specs/NNN-영역/` · 디자인 스펙(`specs/design/tokens.md` · `components.md` · `roles.md` · `specs/design-system.md`) · `wiki/`(자동 생성).
 
 ## 3. 작업 방식
@@ -54,13 +54,13 @@ LLM 코딩에서 흔한 실수를 줄이기 위한 지침이다. 속도보다 �
 - **요구사항이 바뀌면 `living-spec` update로 한다.** 기능을 더하거나 빼거나 다르게 하자는 요청, 화면 · 디자인 변경, roadmap(영역 추가 · 순서 · 번호) 변경 모두다. 이미 완료된 영역도 같다. 바뀌는 문서(roadmap · spec · backlog · 디자인 스펙)를 판정해 보이고, 뒤 영역에 미칠 영향은 backlog에 남긴다. spec이 바뀌면 `flow` 게이트①부터 다시 가서 plan · tasks · 구현까지 이어 간다.
 - **버그는 `bugfix`로 고친다.** 버그는 정해진 요구사항대로 돌아가지 않는 것이다(오류 · 테스트 실패 · spec과 다른 동작). 원하는 동작이 달라지는 요청은 버그가 아니고 `living-spec` update다. 원인을 먼저 찾고, 버그가 드러낸 spec 빈틈은 그 줄을 먼저 고친 뒤 코드를 고친다. 고치려면 요구사항을 바꿔야 하면 `bugfix`를 멈추고 `living-spec` update로 넘긴다.
 - **구현은 서브에이전트가 하고 메인은 지휘한다.** `flow` 5~7단계 · `flow-all` · `bugfix` 4~5단계 모두 같다. 메인은 spec · plan · tasks 같은 문서를 쓰고, 작업을 묶어 맡기고, 결과를 검증한다. 소스 코드와 테스트 코드는 메인이 직접 고치지 않고 `implementer` 에이전트에게 맡긴다. 작아 보이는 수정도 같다.
-  - 일은 세 갈래로 나눠 맡긴다. 설계 · 원인 찾기는 `designer`, 정해진 설계대로 짜기 · 고치기 반복은 `implementer`, 합치기 · 점검 · 정리 같은 단순한 일은 `implementer`에 `model: sonnet`이다.
+  - 일은 세 갈래로 나눠 맡긴다. 설계 · 원인 찾기는 `designer`, 정해진 설계대로 짜기 · 고치기 반복은 `implementer`, 합치기 · 점검 · 정리 같은 단순한 일은 `implementer`에 가벼운 모델(프로젝트 역할 표)로 맡긴다.
   - 설계와 구현을 한 묶음에 섞지 않는다. `designer`는 설계 문서까지 내고, 그 문서대로 짜는 일은 새 `implementer` 묶음이 한다. 짜다가 같은 점검에서 세 번 떨어지면 그 원인 찾기만 다시 `designer`에게 맡긴다.
   - 새 구조(자료 모양 · 계약 · 읽는 곳 표)가 필요한 일, 같은 점검에서 세 번 떨어진 버그는 처음부터 `designer`다.
   - 코드 담당은 끝까지 돈다. 관문 · 시험에서 떨어져도 멈추지 않고 원인 찾기 → 고치기 → 작은 확인 → 관문을 스스로 되풀이한다. 같은 점검에서 세 번 떨어지면 멈추고 떨어진 자리의 근거 자료(사진 등)를 모아 보고한다. 그다음은 아래 차례 표다. 허용 · 판정 파일과 배포는 늘 메인이 정한다.
   - 문서: spec · tasks 는 메인이 쓴다. plan 은 자료 모양 · 계산 방식 · 성능 구조를 정하는 어려운 영역이면 `designer`가 plan 전체를 쓰고 메인이 검토한다. 그 밖의 영역은 메인이 쓰고 새 구조 부분만 `designer`에게 맡긴다.
   - 모델 이름은 에이전트 파일과 프로젝트 CLAUDE.md 의 역할 표 한 곳에만 둔다. 한도 때문에 잠깐 바꿀 때는 그 표 밑에 언제까지가 붙은 한 줄로 적고 지나면 지운다. 규칙 · 스킬 · 지시문은 역할 이름으로 쓴다.
-  - implementer 모델: 복잡한 묶음은 기본(Opus), 단순한 묶음은 Agent 호출에 `model: sonnet`을 준다. 애매하면 기본.
+  - implementer 모델: 복잡한 묶음은 에이전트 파일의 기본 모델, 단순한 묶음은 프로젝트 역할 표의 가벼운 모델을 Agent 호출 `model` 로 준다. 애매하면 기본.
   - 복잡: 여러 모듈에 걸침 · 새 구조나 알고리즘 · 상태 · 비동기 · 렌더링이나 그림 엔진 · 원인이 깊은 버그. 단순: 한두 파일 · 이미 있는 패턴 반복 · 문구 · 스타일 값 · 설정 · 견본 데이터.
   - 지시문에는 프로젝트 루트, 영역 폴더, 작업 번호(또는 버그 원인과 재현 조건), 끝 기준, 테스트 명령을 넣는다.
   - 메인은 보고를 믿지 않고 테스트를 직접 다시 돌리고 tasks 체크와 바뀐 파일을 확인한다. 실패하면 같은 에이전트(SendMessage)나 새 `implementer`에게 돌려보낸다.
