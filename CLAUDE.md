@@ -24,6 +24,7 @@ speckit-* 스킬 7개와 speckit/ 은 github/spec-kit 의 specify init 생성 �
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
+| 2026-12-19 | ~/.claude/skills 의 meta-plan-eng-review 를 skills/eng-plan-review 로 들여옴. gstack plan-eng-review 와 이름이 부딪히지 않게 앞뒤를 바꿈 | `skills/eng-plan-review`, `skills/flow`, `rules.md`, `README.md` | 개발 전용 스킬은 하네스로(사용자) |
 | 2026-12-19 | 하네스와 gstack 에 같은 일 스킬이 있으면 하네스 먼저, gstack 은 이름으로 부를 때만 | `rules.md` | 계획 검토 · 코드 리뷰 · QA · 배포가 겹쳐 고르는 기준을 정함(사용자) |
 | 2026-12-19 | 개발 스킬 meta-retro · meta-root-cause-capa 를 skills/retro · skills/root-cause-capa 로 들여옴. 그림 · 설명 스킬 explain-scene · codelab-mermaid 는 meta-skill 저장소의 meta-explain-scene · meta-mermaid 로 내보내고 figure-style 은 meta-image 에 합침 | `skills`, `rules.md`, `README.md`, `agents/designer.md`, `skills/bugfix`, `.gitignore` | 개발 전용은 하네스, 개발 밖에도 쓰는 그림 스킬은 meta 로(사용자). meta-plan-eng-review 는 gstack plan-eng-review 와 이름이 부딪혀 남김 |
 | 2026-12-19 | rules.md 에 남은 모델 이름(Opus · Sonnet)을 지우고 에이전트 파일 · 프로젝트 역할 표를 가리키게 함. 스킬 목록에 codelab-mermaid 를 넣음 | `rules.md` | 모델 이름 한 곳 원칙과 어긋난 두 곳, 목록에서 빠진 스킬 하나를 맞춤(사용자) |
