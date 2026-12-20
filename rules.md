@@ -43,7 +43,7 @@ LLM 코딩에서 흔한 실수를 줄이기 위한 지침이다. 속도보다 �
 
 하네스 = 필요한 것만 남긴 GitHub Spec Kit + 하네스 스킬 + 이 규칙.
 - Spec Kit 명령: `speckit-specify` · `speckit-clarify` · `speckit-plan` · `speckit-tasks` · `speckit-analyze` · `speckit-implement` · `speckit-converge`. 이 명령과 `.specify/templates` · `.specify/scripts`의 내용은 고치지 않는다. 동작을 바꿀 때는 하네스 스킬에서 부르는 방식만 바꾼다.
-- 하네스 스킬: `flow`(기능 개발 순서와 승인 게이트) · `flow-all`(여러 영역을 동시에: spec · 시안만 승인받고 승인된 영역은 묻지 않고 끝까지) · `living-spec`(문서를 현재 진실로 유지하는 유일한 입구: 바뀌는 문서 판정 · roadmap · spec · backlog 고치기 · roadmap 처음 작성 · 어긋남 점검) · `mockup`(용도 조립 · HTML 시안 3개 고르기) · `design-consistency`(디자인 스펙 점검: 용도 · 자리 표 · 캡처) · `tdd`(테스트 규칙 · 화면 측정) · `bugfix`(버그 수정의 하나뿐인 입구: 원인 찾기 → spec 먼저 → 재현 테스트 → 수정) · `llm-wiki`(wiki 생성, 사용자가 부를 때만) · `retro`(판 경계 돌아보기) · `root-cause-capa`(되풀이 버그의 뿌리 원인 고리) · `eng-plan-review`(짜기 전 계획 · 설계 문서 공학 검토). 그림 · 설명은 전역 meta 스킬 `meta-image`(생성형 그림 화풍) · `meta-explain-scene`("지금 / 바뀐 뒤" 3D 장면 설명) · `meta-mermaid`(Mermaid 도식)를 쓴다.
+- 하네스 스킬: `flow`(기능 개발 순서와 승인 게이트) · `flow-all`(여러 영역을 동시에: spec · 시안만 승인받고 승인된 영역은 묻지 않고 끝까지) · `living-spec`(문서를 현재 진실로 유지하는 유일한 입구: 바뀌는 문서 판정 · roadmap · spec · backlog 고치기 · roadmap 처음 작성 · 어긋남 점검) · `mockup`(용도 조립 · HTML 시안 3개 고르기) · `design-consistency`(디자인 스펙 점검: 용도 · 자리 표 · 캡처) · `tdd`(테스트 규칙 · 화면 측정) · `bugfix`(버그 수정의 하나뿐인 입구: 원인 찾기 → spec 먼저 → 재현 테스트 → 수정) · `retro`(판 경계 돌아보기) · `root-cause-capa`(되풀이 버그의 뿌리 원인 고리) · `eng-plan-review`(짜기 전 계획 · 설계 문서 공학 검토). 그림 · 설명은 전역 meta 스킬 `meta-image`(생성형 그림 화풍) · `meta-explain-scene`("지금 / 바뀐 뒤" 3D 장면 설명) · `meta-mermaid`(Mermaid 도식)를 쓴다.
 - 하네스 에이전트: `designer`(설계 · 원인 찾기 담당, 코드는 고치지 않고 설계 문서를 냄) · `implementer`(코드 작업 담당, 모델은 에이전트 파일과 프로젝트 역할 표를 따른다) · `technical-researcher`(기술 조사).
 - 프로젝트 파일: `.specify/memory/constitution.md`(이 프로젝트의 제품 원칙. 기술 스택과 하네스 규칙은 넣지 않음) · `architecture.md`(기술 스택 · 앱 구조 · 배포 · 시험 도구. 모든 plan 이 따름) · `roadmap.md` · `specs/NNN-영역/` · 디자인 스펙(`specs/design/tokens.md` · `components.md` · `roles.md` · `specs/design-system.md`) · `wiki/`(자동 생성).
 
@@ -118,7 +118,6 @@ LLM 코딩에서 흔한 실수를 줄이기 위한 지침이다. 속도보다 �
 - **마감은 덮을 까닭이 아니다.** 고친 것은 최대한 넣고 못 고친 것은 장부 open 줄로 다음 판에 간다. 앞 배포판보다 나빠진 판은 마감이 와도 내지 않는다. 마감에는 새 기능만 자른다. 무엇을 견줄지(판정 항목)는 헌법이 정한다.
 - **기준을 느슨하게 하지 않는다.** 테스트 · 자리 표 기준을 통과시키려고 예외를 두거나 허용 폭을 넓히지 않는다. 지킬 수 없으면 위 차례 표대로 간다.
 - **TDD 필수:** 테스트 먼저, 실패 확인, 구현, 통과 확인. 상세는 `tdd`.
-- **wiki는 사용자가 부를 때만 `llm-wiki`가 만든다.** 다른 스킬이 저절로 부르지 않는다. 직접 고치지 않는다. 원본과 다르면 원본이 맞다.
 - 같은 일을 하는 스킬이 하네스와 gstack 에 함께 있으면 하네스 스킬을 먼저 쓴다. gstack 은 사용자가 이름으로 부를 때만 쓴다(2026-12-19 사용자). 예: 계획 검토 · 코드 리뷰 · QA · 배포.
 
 - **생성형 그림은 `meta-image` 스킬을 따른다.**
