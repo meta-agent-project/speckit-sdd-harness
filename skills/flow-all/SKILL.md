@@ -40,7 +40,9 @@ flow 3 ~ 8 의 규칙은 그대로다. 한국어 문서, tdd A ~ D, converge, �
 - 앞 영역 코드가 master 에 있어야 하는 구현은 그 영역이 합쳐질 때까지 기다린다
 - 문서 단계(plan · tasks · analyze)는 같은 작업 폴더에서 돌린다. Spec Kit 명령마다 SPECIFY_FEATURE_DIRECTORY=specs/<폴더> 를 붙이고 .specify/feature.json 은 믿지 않는다
 - 기존 영역의 tasks 를 다시 만들기 전에 커밋한다(flow 4)
-- 구현은 영역마다 따로 worktree 에서 한다. 갈래 이름은 영역 폴더 이름이다
+- 구현은 영역마다 따로 worktree 에서 한다(Agent 호출 `isolation: "worktree"`). 한 폴더에서 동시에 돌면 서로 고치다 만 코드로 테스트가 흔들린다. 갈래 이름은 영역 폴더 이름이다. worktree 에서는 plan 의 설치 명령(예 pnpm install)을 먼저 돌린다
+- 독립 묶음은 내보내기 직전에 하네스 `bin/harness.js cpu` 로 CPU 를 잰다. 80 미만이면 동시에 내보낸다. 넘으면 `cpu-wait 80` 을 백그라운드로 띄워 두고 끝나면 다시 잰다. 백그라운드 명령이 없는 환경이면 1분마다 다시 잰다. 프로젝트가 자원 규칙을 정했으면 그것을 따른다
+- worktree 묶음이 끝나면 메인이 그 갈래를 하나씩 합치고 테스트를 heavy 로 다시 돌리고 tasks.md 를 체크한다. 충돌 · 실패는 그 묶음의 implementer 에게 돌려보낸다
 - 영역의 tdd C · D 와 converge 가 통과하면 메인이 master 에 합치고 전체 테스트를 heavy 로 다시 돌린다. 실패하면 그 영역 implementer 에게 돌려보낸다
 - 측정 · 빌드 · 전체 테스트는 heavy 로 돌린다. 프로젝트 CLAUDE.md 가 줄 장치 · 동시 수를 정했으면 그것을 따른다
 - 메인은 지시문을 쓰고 결과 보고와 검증 출력을 직접 확인한다. 지시문에는 영역 폴더, 할 일 번호, 끝 기준, 자원 규칙을 넣는다

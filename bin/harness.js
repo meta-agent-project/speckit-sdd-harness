@@ -104,6 +104,7 @@ const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0,
 // 규칙의 {{harness}}는 이 PC의 하네스 경로로 바꿔 내보낸다. 새 Spec Kit이 있으면 한 줄 덧붙인다.
 function rules() {
   let text = fs.readFileSync(path.join(ROOT, 'rules.md'), 'utf8').replaceAll('{{harness}}', ROOT_POSIX);
+  try { text = text.trimEnd() + '\n\n' + require('./map').harnessMap(ROOT); } catch {}
   const notice = speckitNotice();
   if (notice) text += `\n\n## 알림\n\n- ${notice}\n`;
   process.stdout.write(text);

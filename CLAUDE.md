@@ -24,6 +24,7 @@ speckit-* 스킬 7개와 speckit/ 은 github/spec-kit 의 specify init 생성 �
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
+| 2026-12-20 | 명령 막는 guard 훅(PreToolUse · PostToolUse · Stop · SubagentStop, 프로젝트 규칙 .claude/guard-rules.json)을 init 이 단다. rules 끝에 하네스 지도(스킬 · 에이전트 · 명령)를 원천에서 만들어 붙인다. rules.md 를 135줄 · 24,910바이트에서 70줄 · 12,000바이트 안으로 줄이고 구현 모델 · 지시문은 flow, CPU · worktree 합치기는 flow-all, 문서 언어는 living-spec, 디자인 조립은 design-consistency, 효과표는 retro 로 옮김. wiki 조각 지움 | `bin/guard.js`, `bin/map.js`, `bin/harness.js`, `rules.md`, `skills/flow`, `skills/flow-all`, `skills/living-spec`, `skills/design-consistency`, `skills/retro`, `test/` | 글 규칙이 지켜지지 않아 명령으로 드러나는 것은 장치로 막고, 늘 읽는 글을 줄임(사용자) |
 | 2026-12-20 | llm-wiki 스킬을 지움. rules · README · flow · living-spec 의 wiki 줄도 뺌 | `skills/llm-wiki`, `rules.md`, `README.md`, `skills/flow`, `skills/living-spec` | 거의 쓰지 않음(사용자) |
 | 2026-12-19 | 떨어짐 가르기: 작은 실수는 두 번, 설계 틀림은 한 번에 끝까지 도는 외부 담당 | rules.md, implementer, designer, bugfix | 사용자 |
 | 2026-12-19 | 시도에서 배운다(시도 기록 · 가정 의심), 안 풀릴 때 차례에 끝까지 도는 외부 담당 | rules.md, implementer, designer | 사용자, codex persistent 방식 따름 |
