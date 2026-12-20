@@ -17,8 +17,6 @@ const COPIES = [
   ['.specify/integration.json', 'speckit/integration.json'],
 ];
 // 훅은 PC마다 다른 하네스 실제 경로를 쓰므로 git에 올리지 않는 settings.local.json에 둔다.
-const HOOK_CMD = `node "${path.join(ROOT, 'bin', 'harness.js').split(path.sep).join('/')}" rules`;
-const isHarnessHook = h => (h.command || '').endsWith('/bin/harness.js" rules');
 const IGNORE_START = '# harness (연결 — 원본은 하네스 폴더)';
 
 function isLink(p) {
@@ -47,19 +45,34 @@ function copy(project, rel, target) {
   return `+ ${rel}`;
 }
 
+// 훅 묶음: 세션 시작 규칙, 명령 막는 훅(guard). 하네스 위치가 바뀌었으면 옛 경로의 하네스 훅을 빼고 새로 단다.
+const HARNESS_BIN = `node "${path.join(ROOT, 'bin', 'harness.js').split(path.sep).join('/')}"`;
+const HOOKS = [
+  ['SessionStart', null, 'rules'],
+  ['PreToolUse', 'Bash|Agent|Task|Write|Edit|MultiEdit|NotebookEdit', 'guard pre'],
+  ['PostToolUse', 'Bash', 'guard post'],
+  ['Stop', null, 'guard stop'],
+  ['SubagentStop', null, 'guard stop'],
+];
+const isHarnessCmd = (h, sub) => (h.command || '').endsWith(`/bin/harness.js" ${sub}`);
+
 function addHook(project) {
   const file = path.join(project, '.claude/settings.local.json');
   const settings = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
   const hooks = (settings.hooks ??= {});
-  const groups = hooks.SessionStart ?? [];
-  if (groups.some(g => (g.hooks || []).some(h => h.command === HOOK_CMD))) return '= SessionStart 훅';
-  // 하네스 위치가 바뀌었으면 옛 경로의 훅을 빼고 새로 단다.
-  hooks.SessionStart = groups
-    .map(g => ({ ...g, hooks: (g.hooks || []).filter(h => !isHarnessHook(h)) }))
-    .filter(g => g.hooks.length);
-  hooks.SessionStart.push({ hooks: [{ type: 'command', command: HOOK_CMD }] });
+  const log = [];
+  for (const [event, matcher, sub] of HOOKS) {
+    const cmd = `${HARNESS_BIN} ${sub}`;
+    const groups = hooks[event] ?? [];
+    if (groups.some(g => (g.hooks || []).some(h => h.command === cmd))) { log.push(`= ${event} 훅(${sub})`); continue; }
+    hooks[event] = groups
+      .map(g => ({ ...g, hooks: (g.hooks || []).filter(h => !isHarnessCmd(h, sub)) }))
+      .filter(g => g.hooks.length);
+    hooks[event].push({ ...(matcher ? { matcher } : {}), hooks: [{ type: 'command', command: cmd }] });
+    log.push(`+ ${event} 훅(${sub}) (.claude/settings.local.json)`);
+  }
   fs.writeFileSync(file, JSON.stringify(settings, null, 2) + '\n');
-  return '+ SessionStart 훅 (.claude/settings.local.json)';
+  return log.join('\n');
 }
 
 function addIgnore(project) {
@@ -230,6 +243,7 @@ try {
   else if (cmd === 'speckit-update') speckitUpdate(arg);
   else if (cmd === 'stall-check') require('./stall-check').main(rest);
   else if (cmd === 'lessons') require('./lessons').main(rest);
+  else if (cmd === 'guard') require('./guard').main(rest);
   else console.log([
     '사용법:',
     '  speckit-harness init [프로젝트 폴더]     하네스를 프로젝트에 연결 (기본: 현재 폴더)',
@@ -239,6 +253,7 @@ try {
     '  speckit-harness heavy -- <명령>         무거운 명령을 한 번에 하나만 실행',
     '  speckit-harness stall-check [--tasks <폴더>] [--idle <분, 기본 25>] [--since <시간, 기본 24>] [--json]  멈춘 서브에이전트 찾기',
     '  speckit-harness lessons <for|add|check|due|summary|tidy>  고침 장부(specs/lessons/ledger.jsonl)',
+    '  speckit-harness guard pre|post|stop     명령 막는 훅(입력은 훅 JSON, 프로젝트 규칙 .claude/guard-rules.json)',
     '  speckit-harness speckit-check           Spec Kit 원본 새 버전 확인',
     '  speckit-harness speckit-update [vX.Y.Z] Spec Kit 스킬 · 템플릿 · 스크립트를 원본 생성 결과로 올림',
   ].join('\n'));
