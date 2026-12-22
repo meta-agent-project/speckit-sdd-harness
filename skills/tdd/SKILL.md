@@ -9,7 +9,7 @@ description: 하네스의 TDD 필수 규칙. tasks에 테스트 작업이 구현
 
 flow가 단계에 맞는 모드(A·B·C·D)를 지정해 부른다. 지정 없이 부르면 A → C → D 순서로 한다.
 
-대상 폴더는 `.specify/feature.json`의 `feature_directory`. 테스트 실행 명령과 화면이 있으면 **화면 측정 명령**은 그 영역 `plan.md`의 기술 맥락에 적힌 것을 쓴다. 없으면 plan에 적게 하고 멈춘다.
+대상 폴더는 부른 쪽이 준 영역 폴더(`SPECIFY_FEATURE_DIRECTORY`)다. 없을 때만 `.specify/feature.json`의 `feature_directory`를 본다. 테스트 실행 명령과 화면이 있으면 **화면 측정 명령**은 그 영역 `plan.md`의 기술 맥락에 적힌 것을 쓴다. 없으면 plan에 적게 하고 멈춘다.
 
 ## A. tasks 검사 (flow 4단계)
 `spec.md`와 `tasks.md`를 대조한다.

@@ -188,5 +188,3 @@ git 밖 자료는 그 프로젝트 CLAUDE.md 나 하네스가 알려 준 곳에�
 - 원래 이름: root-cause-capa
 - 어디서: claude-plugins-official/plugins/claude-for-manufacturing/skills/root-cause-capa (reference 네 문서 포함)
 - 만든 날: 2026-12-17
-- 덜어 낸 것: 공장 설정 스크립트, 센서 · 검사 · ERP · 정비 자료, SPC 관리도 다섯 줄, 교대 · 작업자 · 로트 묶음, 공급사 탓 깃발, 고객 보고 꾸러미와 가림 diff, 품질 장부 대시보드, NCR 승인 막음
-- 바꿔 쓴 것: 자료를 git · 시험 · 관문 · 빌드 기록 · 교훈 장부로, 시계 맞춤을 판 경계 맞춤으로, SPC 를 판 사이 변화와 측정 잡음으로, 묶음 축을 파일 · 묶음 · 커밋 창으로, 8D 를 원인 보고 일곱 칸으로, D7 을 장치로 막는 재발 막기로

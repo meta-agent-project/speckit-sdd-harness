@@ -267,5 +267,3 @@ description: 짜기 전에 계획 · 설계 문서를 공학 눈으로 검토한
 - 원래 이름: plan-eng-review
 - 어디서: ~/.claude/skills/gstack/plan-eng-review (SKILL.md, sections/review-sections.md, sections/checklist.md)
 - 만든 날: 2026-12-17
-- 덜어 낸 것: gstack 서두 · 텔레메트리 · 스크립트 · 배운 것 기록, 질문 장치(AskUserQuestion, 결정 원장, 읽어 되돌려 보기, 승인 준비 점검), 바깥 목소리(codex) 단계, 웹 검색 단계, 웹 앱 E2E · 평가 판단표, 시험 계획 파일 · 리뷰 로그 · 대시보드 · JSONL 할 일, TODOS.md 질문, 다음 스킬 넘김, 사람 · CC 시간 어림
-- 바꿔 쓴 것: 질문을 결정 필요 목록으로, 범위 질문을 묻지 않는 대상 고르기로, 사용자 흐름을 쓰는 사람 흐름(도구를 돌리는 사람 포함)으로, 성능에 수치 풀이 · 프로세스 메모리 · 단위를 더함, 계획 문서끼리 어긋남 절을 따로 둠, 다시 쓰는 계획은 옛 고침 목록을 보게 함

@@ -8,7 +8,7 @@ description: 영역 spec의 `## 화면`을 용도로 옮겨 기존 용도로 조
 화면이 있는 모든 영역은 plan 전에 화면을 정한다. 화면은 **용도의 조합**이다. 이미 있는 용도는 그대로 쓰고, 시안으로 고르는 것은 새 용도와 이 영역 화면의 배치다. 남는 것은 디자인 스펙의 값이고, 시안 파일은 고르기 위한 도구다.
 
 ## 0. 대상
-- 대상 폴더는 `.specify/feature.json`의 `feature_directory`.
+- 대상 폴더는 부른 쪽이 준 영역 폴더(`SPECIFY_FEATURE_DIRECTORY`)다. 없을 때만 `.specify/feature.json`의 `feature_directory`를 본다.
 - 그 `spec.md`에 `## 화면` 절이 있으면 이 스킬을 한다. 기존 화면만 바꾸는 영역은 flow 2단계가 `design-consistency` change 모드로 대신한다.
 - `specs/design-system.md` "승인 기록"에 이 영역 행이 있고 그 뒤 `## 화면`이 그대로면 승인된 것으로 보고 끝낸다.
 
@@ -24,7 +24,7 @@ description: 영역 spec의 `## 화면`을 용도로 옮겨 기존 용도로 조
 - 비슷한 기존 화면 패턴이 있으면 그 패턴(자리마다 용도)을 이 화면의 출발점으로 쓴다.
 
 ## 3. 시안 3개 만들기
-- 위치: 저장소 밖 임시 폴더(세션 scratchpad, 없으면 `%TEMP%\mockups\<영역 폴더>\`).
+- 위치: 저장소 밖 임시 폴더(세션 scratchpad, 없으면 운영체제 임시 폴더의 `mockups/<영역 폴더>/`).
 - 파일: `a.html` · `b.html` · `c.html` · 비교용 `index.html`. 각 시안은 외부 의존 없는 단일 HTML, 화면 기준 크기(constitution · spec, 없으면 1280×800).
 - 디자인 값은 `:root`의 CSS 변수로 쓴다. 이미 있는 토큰은 같은 이름 · 같은 값으로 가져온다. 요소마다 `data-role="<용도 이름>"`을 단다.
 - 내용은 spec에서 가져온 실제 한국어. 상태마다 한 화면: 빈 상태 · 오류 · 손상 · **많은 항목 · 가장 긴 실제 내용**. 상태는 나란히 두거나 상단 전환 버튼으로 바꿔 본다.
@@ -35,7 +35,7 @@ description: 영역 spec의 `## 화면`을 용도로 옮겨 기존 용도로 조
 ## 4. 고르기
 - 보이기 전에 `design-consistency`를 **mockup 모드**로 불러 세 시안을 점검하고, 시안을 고쳐 점검표를 깨끗하게 만든 뒤 점검표를 `index.html` 아래에 함께 둔다.
 - 시안을 직접 캡처해 본다(상태마다). 어색한 곳은 보이기 전에 고친다.
-- `index.html`을 브라우저로 연다(PowerShell `Start-Process <경로>`).
+- `index.html`을 브라우저로 연다(맥 `open <경로>`, 윈도우 PowerShell `Start-Process <경로>`).
 - AskUserQuestion으로 A · B · C 중 하나와 고칠 점을 받는다. 섞는 답(예: "A 배치 + C 패널")도 받는다.
 - 고칠 점이 있으면 고른 시안을 고쳐 다시 보여 준다. 사용자가 승인할 때까지 반복한다.
 

@@ -75,7 +75,7 @@ description: 문서(roadmap · spec · backlog)를 현재 진실로 유지하는
 - 묻는 것은 요청의 뜻과 부딪힌 결정 중 어느 쪽인지뿐이다. 어느 문서를 고칠지는 이 스킬이 판정한다. 뜻이 여럿이면 갈래마다 바뀔 문서를 붙여 보인다.
 
 ### 4. 적용
-- spec: 대상 폴더를 고정한다. 폴더 이름은 roadmap의 폴더 값을 그대로 쓰고, Spec Kit 명령을 부르기 전에 매번 .specify/feature.json에 {"feature_directory":"specs/<roadmap 폴더>"}를 쓴다.
+- spec: 대상 폴더를 고정한다. 폴더 이름은 roadmap의 폴더 값을 그대로 쓰고, Spec Kit 명령마다 SPECIFY_FEATURE_DIRECTORY=specs/<roadmap 폴더> 를 붙인다.
 - 새 영역: roadmap에 행을 먼저 넣고 /speckit-specify를 부른다. SPECIFY_FEATURE_DIRECTORY=specs/<roadmap 폴더>를 명시하고, 설명에 roadmap의 그 영역 행(이름 · 의도) · 관련 범위 밖 줄 · backlog의 그 영역 항목을 넣는다. Spec Kit 명령은 roadmap · backlog를 읽지 않고, 번호 · 이름을 새로 짓게 두면 안 되기 때문이다.
 - 기존 영역: spec.md 본문을 직접 고친다. 상태가 승인됨이었으면 초안으로 되돌린다. roadmap 상태가 완료였으면 spec 작성으로 바꾼다. flow 게이트①을 다시 거친다.
 - 화면이 바뀌면 ## 화면에 화면마다 보여 줄 것과 할 수 있는 일을 쓴다. 하는 일이 드러나게 쓴다(예: 폴더를 골라 볼 범위를 바꾼다). mockup이 이 말로 용도를 고른다. 색 · 크기 · 배치 값은 디자인 스펙 파일에 둔다.
@@ -84,7 +84,7 @@ description: 문서(roadmap · spec · backlog)를 현재 진실로 유지하는
   ## <묶음> — NNN에서 할 일 (YYYY-MM-DD, <무엇을 바꿔서>)
   - …
   ```
-- 번호 다시 매김: 폴더 이름을 바꾸고 roadmap(영역 지도 · 작업 순서) · 모든 spec · backlog · .specify/feature.json의 폴더 참조를 함께 바꾼다. FR · SC 번호는 건드리지 않는다. 끝나면 옛 폴더 이름을 grep으로 찾아 0건(git 이력 · wiki 제외)인지 확인한다.
+- 번호 다시 매김: 폴더 이름을 바꾸고 roadmap(영역 지도 · 작업 순서) · 모든 spec · backlog · .specify/feature.json의 폴더 참조를 함께 바꾼다. FR · SC 번호는 건드리지 않는다. 끝나면 옛 폴더 이름을 grep으로 찾아 0건(git 이력 제외)인지 확인한다.
 - 고친 spec은 아래 진실 규칙으로 점검한다.
 
 ### 진실 규칙

@@ -146,5 +146,3 @@ git 밖에 있는 품질 숫자를 읽는 칸이다.
 - 원래 이름: retro
 - 어디서: ~/.claude/skills/gstack/retro (SKILL.md, sections/report-format.md)
 - 만든 날: 2026-12-17
-- 덜어 낸 것: gstack 서두 · 텔레메트리 · 지표 스크립트 · 배운 것 기록, 사람별 순위 · 칭찬 · 성장 제안, 여러 저장소 전체 회고, 세션 · 작업 시간 · 시간대 · 연속 일수, PR · 리뷰 봇 · Factory scorecard, CHANGELOG 기능 수, 48시간 다시 고침 단서, gstack-shortcut 장부, 주간 변경 글 · 공유 요약 줄, 질문 장치
-- 바꿔 쓴 것: 7일 창을 판 구간으로, 커밋 종류를 conventional 과 프로젝트 접두 함께로, 시험 몫 분모를 코드 + 시험으로, 땜질 장부를 교훈 장부로, 고치기 사슬 · 지운 assert · 남은 일 늘어남 칸을 더함, git 밖 품질 숫자를 "프로젝트가 알려 주는 품질 자료" 칸으로
