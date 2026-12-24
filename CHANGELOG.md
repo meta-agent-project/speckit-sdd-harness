@@ -2,6 +2,7 @@
 
 | 날짜 | 변경 내용 | 대상 | 사유 |
 |---|---|---|---|
+| 2026-12-24 | Spec Kit 1.4.0 에서 1.5.1 로 올림. tasks 는 필드 제약을 베끼지 않고 data-model.md 의 필드 이름으로 가리킨다. analyze 가 그 가리킴과 어긋남을 본다. plan 날짜는 스크립트가 채운다. 하네스 스킬이 가리키는 곳은 그대로다 | skills/speckit-*, speckit | 새 판(사용자) |
 | 2026-12-23 | 변경 이력을 CLAUDE.md 에서 CHANGELOG.md 로 옮김. 대상 폴더는 SPECIFY_FEATURE_DIRECTORY 를 먼저 봄, 윈도우 전용 명령 · wiki · mockup 단계 번호 바로잡음, 들여온 스킬의 덜어 낸 것 줄을 지움 | `CLAUDE.md`, `skills` | 지시문 점검 결과(사용자) |
 | 2026-12-20 | 명령 막는 guard 훅(PreToolUse · PostToolUse · Stop · SubagentStop, 프로젝트 규칙 .claude/guard-rules.json)을 init 이 단다. rules 끝에 하네스 지도(스킬 · 에이전트 · 명령)를 원천에서 만들어 붙인다. rules.md 를 135줄 · 24,910바이트에서 70줄 · 12,000바이트 안으로 줄이고 구현 모델 · 지시문은 flow, CPU · worktree 합치기는 flow-all, 문서 언어는 living-spec, 디자인 조립은 design-consistency, 효과표는 retro 로 옮김. wiki 조각 지움 | `bin/guard.js`, `bin/map.js`, `bin/harness.js`, `rules.md`, `skills/flow`, `skills/flow-all`, `skills/living-spec`, `skills/design-consistency`, `skills/retro`, `test/` | 글 규칙이 지켜지지 않아 명령으로 드러나는 것은 장치로 막고, 늘 읽는 글을 줄임(사용자) |
 | 2026-12-20 | llm-wiki 스킬을 지움. rules · README · flow · living-spec 의 wiki 줄도 뺌 | `skills/llm-wiki`, `rules.md`, `README.md`, `skills/flow`, `skills/living-spec` | 거의 쓰지 않음(사용자) |
